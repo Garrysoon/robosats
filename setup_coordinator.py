@@ -80,6 +80,12 @@ MAX_TRADE=5000000
 FEE=0.002
 DEFAULT_BOND_SIZE=3.0
 FIAT_EXCHANGE_DURATION=24
+REQUIRE_SIGNED_ACTIONS=True
+MIN_SWAP_POINT=0.8
+MAX_SWAP_POINT=0.2
+STRFRY_HOST="localhost"
+STRFRY_PORT="7778"
+NOSTR_NSEC=""
 USE_TOR=False
 DJANGO_SETTINGS_MODULE="robosats.settings_dev_lite"
 CSRF_TRUSTED_ORIGINS="http://127.0.0.1:{port},http://localhost:{port}"
@@ -120,6 +126,16 @@ MAX_TRADE=5000000
 FEE=0.002
 DEFAULT_BOND_SIZE=3.0
 FIAT_EXCHANGE_DURATION=24
+MIN_SWAP_POINT=0.8
+MAX_SWAP_POINT=0.2
+
+# Zero-Trust API Security (GHSA-22q8-9ghc-jg3h)
+REQUIRE_SIGNED_ACTIONS=True
+
+# Nostr Relay (Strfry) & NIP-17 Chat Mirroring
+STRFRY_HOST="127.0.0.1"
+STRFRY_PORT="7778"
+NOSTR_NSEC=""
 
 CSRF_TRUSTED_ORIGINS="http://127.0.0.1:{port},http://localhost:{port}"
 """
@@ -268,6 +284,7 @@ def main():
     parser.add_argument("--port", type=int, default=8000, help="Порт веб-сервера")
     parser.add_argument("--seed", action="store_true", help="Заполнить демо-данными для тестирования арбитража")
     parser.add_argument("--quick", "-y", action="store_true", help="Быстрый запуск со всеми настройками по умолчанию")
+    parser.add_argument("--force-env", action="store_true", help="Перезаписать существующий файл .env")
     parser.add_argument("--start", action="store_true", help="Сразу запустить сервер после установки")
 
     args = parser.parse_args()
@@ -308,7 +325,7 @@ def main():
     settings_module = "robosats.settings_dev_lite" if mode == "lite" else "robosats.settings"
 
     print(f"\n{Style.CYAN}{Style.BOLD}--- Запуск конфигурации ---{Style.RESET}")
-    create_env_file(mode, alias, args.admin_user, args.port)
+    create_env_file(mode, alias, args.admin_user, args.port, force=args.force_env)
     run_migrations(settings_module)
     compile_localization()
     create_or_update_superuser(args.admin_user, admin_pass)

@@ -26,6 +26,11 @@ services:
       - ESCROW_USERNAME=${ESCROW_USERNAME:-admin}
       - ADMIN_PASSWORD=${ADMIN_PASSWORD:-admin12345}
       - REDIS_URL=redis://redis:6379/1
+      - REQUIRE_SIGNED_ACTIONS=${REQUIRE_SIGNED_ACTIONS:-true}
+      - MIN_SWAP_POINT=${MIN_SWAP_POINT:-0.8}
+      - MAX_SWAP_POINT=${MAX_SWAP_POINT:-0.2}
+      - STRFRY_HOST=${STRFRY_HOST:-}
+      - STRFRY_PORT=${STRFRY_PORT:-7778}
       - CSRF_TRUSTED_ORIGINS=http://localhost:8000,http://127.0.0.1:8000
     volumes:
       - .:/usr/src/robosats

@@ -14,6 +14,7 @@
 6. [Запуск фоновых демонов автоматизации](#6-запуск-фоновых-демонов-автоматизации)
 7. [Регламент разрешения споров в Dispute Cockpit](#7-регламент-разрешения-споров-в-dispute-cockpit)
 8. [Устранение неполадок (Troubleshooting)](#8-устранение-неполадок-troubleshooting)
+9. [Безопасность API, Харденинг Nginx и Nostr-реле (v0.9.20+)](#9-безопасность-api-харденинг-nginx-и-nostr-реле-v0920)
 
 ---
 
@@ -38,13 +39,19 @@ python setup_coordinator.py --quick
 - Создает суперпользователя `admin` и выводит готовую ссылку в панель.
 
 ### Вариант Б: Запуск в 1 клик на Windows
-Просто дважды кликните по файлу **`install.bat`** (или запустите в терминале `.\install.bat`). Он автоматически проверит окружение, установит зависимости и сконфигурирует координатор.
+Просто дважды кликните по файлу **`install.bat`** (или запустите `.\install.bat`). Без параметров он **автоматически** установит зависимости, создаст `.env`, накатит миграции, скомпилирует переводы, запустит сервер и откроет браузер с панелью управления (`http://127.0.0.1:8000/coordinator/`).
+
+Для ручной настройки под production (PostgreSQL, Tor, LND):
+```cmd
+install.bat --mode production
+```
 
 ### Вариант В: Запуск в 1 команду на Linux / macOS
 ```bash
 chmod +x install.sh
 ./install.sh
 ```
+Без параметров скрипт сам создаст `venv`, установит зависимости, настроит базу и сразу запустит сервер (`--quick --start`). Для продакшен-настройки передайте флаг: `./install.sh --mode production`.
 
 ### Вариант Г: Быстрый запуск в Docker без ручных команд
 ```bash
@@ -131,6 +138,10 @@ docker exec -it django-dev python3 manage.py createsuperuser
 | `FEE` | Комиссия координатора | `0.002` (0.2%) |
 | `DEFAULT_BOND_SIZE` | Размер страхового залога (%) | `3.0` |
 | `FIAT_EXCHANGE_DURATION` | Окно оплаты покупателем (часы) | `24` |
+| `REQUIRE_SIGNED_ACTIONS` | Обязательная PGP-подпись мутирующих запросов | `True` (`False` для Shadow Mode) |
+| `MIN_SWAP_POINT` / `MAX_SWAP_POINT` | Пороги расчёта swap-комиссии (onchain_fraction) | `0.8` / `0.2` |
+| `STRFRY_HOST` / `STRFRY_PORT` | Хост и порт Nostr-реле (`Strfry`) для NIP-17 | `127.0.0.1` / `7778` |
+| `NOSTR_NSEC` | Приватный Nostr-ключ координатора (`nsec1...`) | Сгенерированный `nsec` (для Nostr) |
 | `CSRF_TRUSTED_ORIGINS` | Доверенные домены панели | `https://coord.example.com,http://localhost:8000` |
 
 ---
@@ -244,3 +255,41 @@ docker exec -d django-dev python3 manage.py auto_resolve_disputes --interval 300
 python manage.py runserver 127.0.0.1:8000 --settings=robosats.settings_dev_lite
 ```
 Вход в панель оператора: [http://127.0.0.1:8000/coordinator/](http://127.0.0.1:8000/coordinator/) (логин `admin`, пароль `admin12345`).
+
+---
+
+## 9. Безопасность API, Харденинг Nginx и Nostr-реле (v0.9.20+)
+
+### А. PGP-подпись действий робота (`REQUIRE_SIGNED_ACTIONS`)
+Начиная с `v0.9.20` (фикс `GHSA-22q8-9ghc-jg3h` / PR #2955) внедрена модель Zero-Trust:
+- **Bearer-токен** даёт право только на чтение (`GET`).
+- Все изменяющие запросы (`make`, `take`, `cancel`, `confirm`, `undo_confirm`, `dispute`, `submit_statement`, `rate_platform`, `pause`, `update_invoice`, `update_address`, `robot`, `stealth`, `review`) **требуют отсоединённой PGP-подписи** приватным ключом робота с привязкой к `short_alias` координатора и таймстампу (окно 300 секунд).
+- Если вы обновляете действующий координатор и часть пользователей ещё сидит на устаревших клиентах, временно включите **Shadow Mode** в `.env`:
+  ```env
+  REQUIRE_SIGNED_ACTIONS=False
+  ```
+  В этом режиме неподписанные запросы будут пропускаться с предупреждением в логах, пока все клиенты не обновятся.
+
+### Б. Харденинг Nginx и CSP-заголовки
+В репозитории подготовлены готовые продакшен-конфиги обратного прокси:
+- `deploy/nginx/security-headers.conf` — строгая политика `Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy`.
+- `deploy/nginx/coordinator.conf` — rate-limiting (`/api/` — 30 req/s, `/coordinator/` — 5 req/s), проксирование WebSockets (`/ws/` и `/relay`), скрытие версии сервера (`server_tokens off`).
+
+Подключение на Linux-сервере:
+```bash
+sudo cp deploy/nginx/security-headers.conf /etc/nginx/security-headers.conf
+sudo cp deploy/nginx/coordinator.conf /etc/nginx/sites-available/robosats
+sudo ln -sf /etc/nginx/sites-available/robosats /etc/nginx/sites-enabled/robosats
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+### В. Nostr-реле (`Strfry`) и NIP-17 зеркалирование чатов
+Координатор умеет автоматически зеркалировать зашифрованные PGP-сообщения чата сделки в Nostr-реле в формате **NIP-17 Gift Wrap** (для совместимости с клиентами `Robosats-Experimental` и мобильными Nostr-клиентами):
+1. Укажите в `.env`:
+   ```env
+   STRFRY_HOST=127.0.0.1
+   STRFRY_PORT=7778
+   NOSTR_NSEC=nsec1...
+   ```
+2. Убедитесь, что в Nginx открыт маршрут `/relay` на порт `7778` (уже настроено в `deploy/nginx/coordinator.conf`).
+3. Эндпоинт `/api/info/` автоматически отдаст клиентам поле `nostr_relay`, а Celery-задача `nostr_send_chat_message_task` будет доставлять сообщения получателям с `nostr_pubkey`.

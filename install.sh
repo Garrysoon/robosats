@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 set -e
 
+cd "$(dirname "$0")"
+
 echo "======================================================================"
-echo "  RoboSats Coordinator - Установщик Командного Центра (Linux / macOS)"
+echo "  RoboSats Coordinator - Установка в 1 команду (Linux / macOS)"
 echo "======================================================================"
 echo ""
 
@@ -25,5 +27,11 @@ fi
 echo "[*] Проверка и установка зависимостей из requirements.txt..."
 python3 -m pip install -q -r requirements.txt || echo "[WARNING] Пропуск pip install, продолжаем..."
 
-echo "[*] Запуск интерактивного мастера настройки..."
-python3 setup_coordinator.py "$@"
+if [ "$#" -eq 0 ]; then
+    echo "[*] Запуск автоматической быстрой настройки и старт сервера (--quick --start)..."
+    echo "    Для интерактивного режима запустите: ./install.sh --mode production"
+    python3 setup_coordinator.py --quick --start
+else
+    echo "[*] Запуск мастера настройки с параметрами: $*"
+    python3 setup_coordinator.py "$@"
+fi

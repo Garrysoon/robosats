@@ -1,7 +1,8 @@
 @echo off
 chcp 65001 >nul
+cd /d "%~dp0"
 echo ======================================================================
-echo   RoboSats Coordinator - Установщик Командного Центра (Windows)
+echo   RoboSats Coordinator - Установка в 1 клик (Windows)
 echo ======================================================================
 echo.
 
@@ -18,8 +19,19 @@ if %errorlevel% neq 0 (
     echo [WARNING] Некоторые зависимости не удалось установить автоматически. Продолжаем установку...
 )
 
-echo [*] Запуск мастера первичной настройки...
-python setup_coordinator.py %*
+if "%~1"=="" (
+    echo [*] Запуск автоматической быстрой настройки (--quick)...
+    echo     Для ручного выбора параметров запустите: install.bat --mode production
+    python setup_coordinator.py --quick
+    if %errorlevel% equ 0 (
+        echo.
+        echo [*] Запускаем сервер и открываем панель управления...
+        call start_coordinator.bat
+    )
+) else (
+    echo [*] Запуск мастера настройки с параметрами: %*
+    python setup_coordinator.py %*
+)
 
 echo.
 pause
