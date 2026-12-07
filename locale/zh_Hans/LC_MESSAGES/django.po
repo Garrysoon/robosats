@@ -956,3 +956,61 @@ msgstr "退还资金"
 
 msgid "Manual Review"
 msgstr "人工审核"
+
+msgid "NEEDS HUMAN INVESTIGATION"
+msgstr "需要人工仲裁调查"
+
+msgid "SUCCESSFUL TRADE (PAY BUYER)"
+msgstr "交易成功（放款给买方）"
+
+msgid "MAKER WINS"
+msgstr "挂单方胜诉 (MAKER WINS)"
+
+msgid "TAKER WINS"
+msgstr "吃单方胜诉 (TAKER WINS)"
+
+msgid "RETURN EVERYTHING"
+msgstr "全额退还双方资金"
+
+msgid "Order is not in a disputed state."
+msgstr "订单目前不处于争议状态。"
+
+msgid ""
+"Cryptographic DKIM proof verified from trusted bank '%(domain)s'. Reference "
+"code '%(reference)s' matches order #%(order_id)s. Fiat amount matches."
+msgstr ""
+"已验证可信银行“%(domain)s”的 DKIM 密码学凭证。参考编号“%(reference)s”与订单 #%(order_id)s "
+"一致，法币金额相符。"
+
+msgid ""
+"Maker confirmed arrival at the F2F safe meeting point; Taker failed to check"
+" in."
+msgstr "挂单方已确认抵达 F2F 安全见面点；吃单方未签到。"
+
+msgid ""
+"Taker confirmed arrival at the F2F safe meeting point; Maker failed to check"
+" in."
+msgstr "吃单方已确认抵达 F2F 安全见面点；挂单方未签到。"
+
+msgid "Taker silent in dispute for more than %(hours)sh SLA. Maker is active."
+msgstr "吃单方在争议中超过 %(hours)s 小时 SLA 未回应，挂单方积极配合。"
+
+msgid "Maker silent in dispute for more than %(hours)sh SLA. Taker is active."
+msgstr "挂单方在争议中超过 %(hours)s 小时 SLA 未回应，吃单方积极配合。"
+
+msgid ""
+"Both parties active or complex conflicting claims. Human arbitrator review "
+"required."
+msgstr "双方均积极回应或存在复杂冲突主张，需由人工仲裁员介入审核。"
+
+msgid "🤖 Рекомендация Авто-Арбитража"
+msgstr "🤖 自动仲裁建议"
+
+msgid "Уверенность"
+msgstr "置信度"
+
+msgid "Вердикт"
+msgstr "裁决建议"
+
+msgid "Обоснование"
+msgstr "判断依据"

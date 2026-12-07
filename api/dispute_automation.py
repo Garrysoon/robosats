@@ -6,6 +6,7 @@ from typing import Optional, Tuple, Dict, Any, List
 from django.db import transaction
 from django.db.models import F
 from django.utils import timezone
+from django.utils.translation import gettext as _
 
 from api.models.order import Order
 from api.models.robot import Robot
@@ -37,7 +38,7 @@ class DisputeRecommendationEngine:
             return DisputeRecommendation(
                 action="none",
                 confidence=1.0,
-                reason="Order is not in a disputed state.",
+                reason=_("Order is not in a disputed state."),
                 stage="MANUAL",
                 details={},
             )
@@ -63,11 +64,15 @@ class DisputeRecommendationEngine:
                     return DisputeRecommendation(
                         action="successful_trade",
                         confidence=0.98 if not has_seller_counter else 0.85,
-                        reason=(
-                            f"Cryptographic DKIM proof verified from trusted bank '{receipt.get('domain')}'. "
-                            f"Reference code '{receipt.get('reference')}' matches order #{order.id}. "
-                            f"Fiat amount matches."
-                        ),
+                        reason=_(
+                            "Cryptographic DKIM proof verified from trusted bank '%(domain)s'. "
+                            "Reference code '%(reference)s' matches order #%(order_id)s. "
+                            "Fiat amount matches."
+                        ) % {
+                            "domain": receipt.get("domain"),
+                            "reference": receipt.get("reference"),
+                            "order_id": order.id,
+                        },
                         stage="DKIM",
                         details={
                             "domain": receipt.get("domain"),
@@ -89,7 +94,7 @@ class DisputeRecommendationEngine:
                 return DisputeRecommendation(
                     action="maker_wins",
                     confidence=0.90,
-                    reason="Maker confirmed arrival at the F2F safe meeting point; Taker failed to check in.",
+                    reason=_("Maker confirmed arrival at the F2F safe meeting point; Taker failed to check in."),
                     stage="F2F",
                     details={"maker_arrived": True, "taker_arrived": False},
                 )
@@ -98,7 +103,7 @@ class DisputeRecommendationEngine:
                 return DisputeRecommendation(
                     action="taker_wins",
                     confidence=0.90,
-                    reason="Taker confirmed arrival at the F2F safe meeting point; Maker failed to check in.",
+                    reason=_("Taker confirmed arrival at the F2F safe meeting point; Maker failed to check in."),
                     stage="F2F",
                     details={"maker_arrived": False, "taker_arrived": True},
                 )
@@ -137,7 +142,7 @@ class DisputeRecommendationEngine:
             return DisputeRecommendation(
                 action="maker_wins",
                 confidence=0.95,
-                reason=f"Taker silent in dispute for more than {silence_hours}h SLA. Maker is active.",
+                reason=_("Taker silent in dispute for more than %(hours)sh SLA. Maker is active.") % {"hours": silence_hours},
                 stage="SILENCE_SLA",
                 details={"active_party": "maker", "silent_party": "taker"},
             )
@@ -145,7 +150,7 @@ class DisputeRecommendationEngine:
             return DisputeRecommendation(
                 action="taker_wins",
                 confidence=0.95,
-                reason=f"Maker silent in dispute for more than {silence_hours}h SLA. Taker is active.",
+                reason=_("Maker silent in dispute for more than %(hours)sh SLA. Taker is active.") % {"hours": silence_hours},
                 stage="SILENCE_SLA",
                 details={"active_party": "taker", "silent_party": "maker"},
             )
@@ -156,7 +161,7 @@ class DisputeRecommendationEngine:
         return DisputeRecommendation(
             action="needs_human_investigation",
             confidence=0.50,
-            reason="Both parties active or complex conflicting claims. Human arbitrator review required.",
+            reason=_("Both parties active or complex conflicting claims. Human arbitrator review required."),
             stage="MANUAL",
             details={},
         )

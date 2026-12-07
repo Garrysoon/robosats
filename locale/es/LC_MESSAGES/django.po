@@ -976,3 +976,69 @@ msgstr "Devolución"
 
 msgid "Manual Review"
 msgstr "Revisión manual"
+
+msgid "NEEDS HUMAN INVESTIGATION"
+msgstr "REQUIERE INVESTIGACIÓN MANUAL"
+
+msgid "SUCCESSFUL TRADE (PAY BUYER)"
+msgstr "OPERACIÓN EXITOSA (PAGAR AL COMPRADOR)"
+
+msgid "MAKER WINS"
+msgstr "GANA EL CREADOR (MAKER)"
+
+msgid "TAKER WINS"
+msgstr "GANA EL TOMADOR (TAKER)"
+
+msgid "RETURN EVERYTHING"
+msgstr "DEVOLVER TODO"
+
+msgid "Order is not in a disputed state."
+msgstr "La orden no se encuentra en estado de disputa."
+
+msgid ""
+"Cryptographic DKIM proof verified from trusted bank '%(domain)s'. Reference "
+"code '%(reference)s' matches order #%(order_id)s. Fiat amount matches."
+msgstr ""
+"Prueba criptográfica DKIM verificada del banco de confianza '%(domain)s'. "
+"Referencia '%(reference)s' coincide con orden #%(order_id)s."
+
+msgid ""
+"Maker confirmed arrival at the F2F safe meeting point; Taker failed to check"
+" in."
+msgstr ""
+"El creador confirmó su llegada al punto F2F; el tomador no se presentó."
+
+msgid ""
+"Taker confirmed arrival at the F2F safe meeting point; Maker failed to check"
+" in."
+msgstr ""
+"El tomador confirmó su llegada al punto F2F; el creador no se presentó."
+
+msgid "Taker silent in dispute for more than %(hours)sh SLA. Maker is active."
+msgstr ""
+"El tomador guarda silencio en la disputa por más de %(hours)sh SLA. El "
+"creador está activo."
+
+msgid "Maker silent in dispute for more than %(hours)sh SLA. Taker is active."
+msgstr ""
+"El creador guarda silencio en la disputa por más de %(hours)sh SLA. El "
+"tomador está activo."
+
+msgid ""
+"Both parties active or complex conflicting claims. Human arbitrator review "
+"required."
+msgstr ""
+"Ambas partes están activas o existen reclamos contradictorios. Se requiere "
+"revisión de un árbitro humano."
+
+msgid "🤖 Рекомендация Авто-Арбитража"
+msgstr "🤖 Recomendación de Auto-Arbitraje"
+
+msgid "Уверенность"
+msgstr "Confianza"
+
+msgid "Вердикт"
+msgstr "Veredicto"
+
+msgid "Обоснование"
+msgstr "Justificación"

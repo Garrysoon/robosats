@@ -429,14 +429,26 @@ class OrderAdmin(AdminChangeLinksMixin, ModelAdmin):
             from api.dispute_automation import DisputeRecommendationEngine
             rec = DisputeRecommendationEngine.analyze_order(obj)
             conf_pct = int(rec.confidence * 100)
+            action_labels = {
+                "successful_trade": _("SUCCESSFUL TRADE (PAY BUYER)"),
+                "maker_wins": _("MAKER WINS"),
+                "taker_wins": _("TAKER WINS"),
+                "return_everything": _("RETURN EVERYTHING"),
+                "needs_human_investigation": _("NEEDS HUMAN INVESTIGATION"),
+            }
+            action_text = action_labels.get(rec.action, rec.action.upper().replace('_', ' '))
+            rec_title = _("🤖 Рекомендация Авто-Арбитража")
+            conf_label = _("Уверенность")
+            verdict_label = _("Вердикт")
+            reason_label = _("Обоснование")
             rec_html = f"""
             <div style="background: #1e293b; color: #f8fafc; padding: 14px 18px; border-radius: 8px; margin-bottom: 14px; border-left: 4px solid #38bdf8;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                    <span style="font-size: 13px; font-weight: 700; text-transform: uppercase; color: #94a3b8;">🤖 Рекомендация Авто-Арбитража</span>
-                    <span style="background: #0284c7; color: white; padding: 2px 8px; border-radius: 9999px; font-weight: 700; font-size: 12px;">Уверенность: {conf_pct}%</span>
+                    <span style="font-size: 13px; font-weight: 700; text-transform: uppercase; color: #94a3b8;">{rec_title}</span>
+                    <span style="background: #0284c7; color: white; padding: 2px 8px; border-radius: 9999px; font-weight: 700; font-size: 12px;">{conf_label}: {conf_pct}%</span>
                 </div>
-                <div style="font-size: 15px; font-weight: 700; color: #38bdf8; margin-bottom: 4px;">⚡ Вердикт: {rec.action.upper().replace('_', ' ')}</div>
-                <div style="font-size: 13px; color: #cbd5e1; line-height: 1.4;">Обоснование: {rec.reason}</div>
+                <div style="font-size: 15px; font-weight: 700; color: #38bdf8; margin-bottom: 4px;">⚡ {verdict_label}: {action_text}</div>
+                <div style="font-size: 13px; color: #cbd5e1; line-height: 1.4;">{reason_label}: {rec.reason}</div>
             </div>
             """
         except Exception:

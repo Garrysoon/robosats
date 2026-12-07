@@ -1,6 +1,7 @@
 import os
 import sys
 from unittest.mock import MagicMock
+from django.utils import translation
 
 # Stub any missing grpc proto modules if running outside full Docker LND build
 for mod in [
@@ -135,7 +136,8 @@ class DisputeAutomationTestCase(unittest.TestCase):
         self.order.maker_statement = "I sent the payment hours ago and seller disappeared."
         self.order.taker_statement = ""
 
-        rec = DisputeRecommendationEngine.analyze_order(self.order, silence_hours=24)
+        with translation.override("en"):
+            rec = DisputeRecommendationEngine.analyze_order(self.order, silence_hours=24)
         self.assertEqual(rec.action, "maker_wins")
         self.assertGreaterEqual(rec.confidence, 0.90)
         self.assertEqual(rec.stage, "SILENCE_SLA")
@@ -158,7 +160,8 @@ class DisputeAutomationTestCase(unittest.TestCase):
         self.order.f2f_arrived_maker = True
         self.order.f2f_arrived_taker = False
 
-        rec = DisputeRecommendationEngine.analyze_order(self.order)
+        with translation.override("en"):
+            rec = DisputeRecommendationEngine.analyze_order(self.order)
         self.assertEqual(rec.action, "maker_wins")
         self.assertEqual(rec.stage, "F2F")
         self.assertIn("Taker failed to check in", rec.reason)

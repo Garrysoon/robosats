@@ -974,3 +974,67 @@ msgstr "Возврат"
 
 msgid "Manual Review"
 msgstr "Ручное рассмотрение"
+
+msgid "NEEDS HUMAN INVESTIGATION"
+msgstr "ТРЕБУЕТСЯ РУЧНОЕ РАССМОТРЕНИЕ"
+
+msgid "SUCCESSFUL TRADE (PAY BUYER)"
+msgstr "УСПЕШНАЯ СДЕЛКА (ВЫПЛАТА ПОКУПАТЕЛЮ)"
+
+msgid "MAKER WINS"
+msgstr "ПОБЕДА МЕЙКЕРА"
+
+msgid "TAKER WINS"
+msgstr "ПОБЕДА ТЕЙКЕРА"
+
+msgid "RETURN EVERYTHING"
+msgstr "ВОЗВРАТ ВСЕХ СРЕДСТВ"
+
+msgid "Order is not in a disputed state."
+msgstr "Ордер не находится в статусе спора."
+
+msgid ""
+"Cryptographic DKIM proof verified from trusted bank '%(domain)s'. Reference "
+"code '%(reference)s' matches order #%(order_id)s. Fiat amount matches."
+msgstr ""
+"Криптографический DKIM-чек банка «%(domain)s» подтвержден. Код "
+"«%(reference)s» совпадает с ордером #%(order_id)s, сумма верна."
+
+msgid ""
+"Maker confirmed arrival at the F2F safe meeting point; Taker failed to check"
+" in."
+msgstr "Мейкер подтвердил прибытие на место F2F-встречи; Тейкер не явился."
+
+msgid ""
+"Taker confirmed arrival at the F2F safe meeting point; Maker failed to check"
+" in."
+msgstr "Тейкер подтвердил прибытие на место F2F-встречи; Мейкер не явился."
+
+msgid "Taker silent in dispute for more than %(hours)sh SLA. Maker is active."
+msgstr ""
+"Тейкер не отвечает в споре более %(hours)s ч (нарушение SLA). Мейкер "
+"активен."
+
+msgid "Maker silent in dispute for more than %(hours)sh SLA. Taker is active."
+msgstr ""
+"Мейкер не отвечает в споре более %(hours)s ч (нарушение SLA). Тейкер "
+"активен."
+
+msgid ""
+"Both parties active or complex conflicting claims. Human arbitrator review "
+"required."
+msgstr ""
+"Обе стороны активны или имеются противоречивые аргументы. Требуется ручная "
+"проверка арбитром."
+
+msgid "🤖 Рекомендация Авто-Арбитража"
+msgstr "🤖 Рекомендация Авто-Арбитража"
+
+msgid "Уверенность"
+msgstr "Уверенность"
+
+msgid "Вердикт"
+msgstr "Вердикт"
+
+msgid "Обоснование"
+msgstr "Обоснование"

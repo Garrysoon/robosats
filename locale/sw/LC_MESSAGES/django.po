@@ -969,3 +969,65 @@ msgstr "Rudisha"
 
 msgid "Manual Review"
 msgstr "Ukaguzi wa mikono"
+
+msgid "NEEDS HUMAN INVESTIGATION"
+msgstr "UCHUNGUZI WA MIKONO UNAHITAJIKA"
+
+msgid "SUCCESSFUL TRADE (PAY BUYER)"
+msgstr "BIASHARA IMEFANIKIWA (LIPA MNUNUZI)"
+
+msgid "MAKER WINS"
+msgstr "MAKER ANASHINDA"
+
+msgid "TAKER WINS"
+msgstr "TAKER ANASHINDA"
+
+msgid "RETURN EVERYTHING"
+msgstr "RUDISHA KILA KITU"
+
+msgid "Order is not in a disputed state."
+msgstr "Agizo haliko katika hali ya mgogoro."
+
+msgid ""
+"Cryptographic DKIM proof verified from trusted bank '%(domain)s'. Reference "
+"code '%(reference)s' matches order #%(order_id)s. Fiat amount matches."
+msgstr ""
+"Uthibitisho wa DKIM kutoka benki '%(domain)s' umethibitishwa. Nambari "
+"'%(reference)s' inalingana na agizo #%(order_id)s."
+
+msgid ""
+"Maker confirmed arrival at the F2F safe meeting point; Taker failed to check"
+" in."
+msgstr "Maker amethibitisha kufika mahali pa kukutana F2F; Taker hakufika."
+
+msgid ""
+"Taker confirmed arrival at the F2F safe meeting point; Maker failed to check"
+" in."
+msgstr "Taker amethibitisha kufika mahali pa kukutana F2F; Maker hakufika."
+
+msgid "Taker silent in dispute for more than %(hours)sh SLA. Maker is active."
+msgstr ""
+"Taker amenyamaza kwenye mgogoro kwa zaidi ya saa %(hours)s. Maker yuko hai."
+
+msgid "Maker silent in dispute for more than %(hours)sh SLA. Taker is active."
+msgstr ""
+"Maker amenyamaza kwenye mgogoro kwa zaidi ya saa %(hours)s. Taker yuko hai."
+
+msgid ""
+"Both parties active or complex conflicting claims. Human arbitrator review "
+"required."
+msgstr ""
+"Pande zote mbili ziko hai au kuna madai yanayokinzana. Ukaguzi wa msuluhishi"
+" unahitajika."
+
+msgid "🤖 Рекомендация Авто-Арбитража"
+msgstr "🤖 Pendekezo la Usuluhishi Kiotomatiki"
+
+msgid "Уверенность"
+msgstr "Uhakika"
+
+msgid "Вердикт"
+msgstr "Uamuzi"
+
+msgid "Обоснование"
+msgstr "Sababu"

@@ -974,3 +974,70 @@ msgstr "Rückerstattung"
 
 msgid "Manual Review"
 msgstr "Manuelle Prüfung"
+
+msgid "NEEDS HUMAN INVESTIGATION"
+msgstr "MANUELLE PRÜFUNG ERFORDERLICH"
+
+msgid "SUCCESSFUL TRADE (PAY BUYER)"
+msgstr "ERFOLGREICHER HANDEL (AN KÄUFER ZAHLEN)"
+
+msgid "MAKER WINS"
+msgstr "MAKER GEWINNT"
+
+msgid "TAKER WINS"
+msgstr "TAKER GEWINNT"
+
+msgid "RETURN EVERYTHING"
+msgstr "ALLES ZURÜCKERSTATTEN"
+
+msgid "Order is not in a disputed state."
+msgstr "Die Order befindet sich nicht im Streitstatus."
+
+msgid ""
+"Cryptographic DKIM proof verified from trusted bank '%(domain)s'. Reference "
+"code '%(reference)s' matches order #%(order_id)s. Fiat amount matches."
+msgstr ""
+"Kryptografischer DKIM-Nachweis der vertrauenswürdigen Bank '%(domain)s' "
+"verifiziert. Referenz '%(reference)s' stimmt mit Order #%(order_id)s "
+"überein."
+
+msgid ""
+"Maker confirmed arrival at the F2F safe meeting point; Taker failed to check"
+" in."
+msgstr ""
+"Maker hat Ankunft am F2F-Treffpunkt bestätigt; Taker ist nicht erschienen."
+
+msgid ""
+"Taker confirmed arrival at the F2F safe meeting point; Maker failed to check"
+" in."
+msgstr ""
+"Taker hat Ankunft am F2F-Treffpunkt bestätigt; Maker ist nicht erschienen."
+
+msgid "Taker silent in dispute for more than %(hours)sh SLA. Maker is active."
+msgstr ""
+"Taker reagiert seit über %(hours)sh SLA im Streitfall nicht. Maker ist "
+"aktiv."
+
+msgid "Maker silent in dispute for more than %(hours)sh SLA. Taker is active."
+msgstr ""
+"Maker reagiert seit über %(hours)sh SLA im Streitfall nicht. Taker ist "
+"aktiv."
+
+msgid ""
+"Both parties active or complex conflicting claims. Human arbitrator review "
+"required."
+msgstr ""
+"Beide Parteien aktiv oder widersprüchliche Aussagen. Manuelle Prüfung durch "
+"Schlichter erforderlich."
+
+msgid "🤖 Рекомендация Авто-Арбитража"
+msgstr "🤖 Auto-Schlichtungsempfehlung"
+
+msgid "Уверенность"
+msgstr "Konfidenz"
+
+msgid "Вердикт"
+msgstr "Urteil"
+
+msgid "Обоснование"
+msgstr "Begründung"
