@@ -42,7 +42,8 @@ class CoordinatorMonitorTestCase(unittest.TestCase):
 
         self.assertIn("temple", data)
         self.assertIn("lake", data)
-        self.assertIn("gumpellite", data)
+        self.assertIn("ammanaya", data)
+        self.assertNotIn("gumpellite", data)
         self.assertTrue(data["temple"]["mainnet"]["onion"].endswith(".onion"))
 
     @patch("requests.Session.get")

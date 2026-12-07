@@ -51,6 +51,7 @@ def main():
         "api.tests.test_email_ingestion",
         "api.tests.test_action_signatures",
         "api.tests.test_nostr_chat_relay",
+        "api.tests.test_input_validation_v089",
     ]
 
     suite = unittest.TestSuite()

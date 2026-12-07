@@ -14,6 +14,7 @@ from rest_framework.response import Response
 from api.errors import new_error
 from api.models import Order
 from api.tasks import nostr_send_chat_message_task, send_notification
+from api.utils import parse_int_param
 from chat.models import ChatRoom, Message
 from chat.serializers import ChatSerializer, InMessageSerializer, PostMessageSerializer
 
@@ -49,9 +50,17 @@ class ChatView(viewsets.ViewSet):
         if order_id is None:
             return Response(new_error(6000), status.HTTP_400_BAD_REQUEST)
 
+        order_id, error = parse_int_param(order_id, 6004, {"param": "order_id"})
+        if error is not None:
+            return Response(error, status.HTTP_400_BAD_REQUEST)
+
+        offset, error = parse_int_param(offset, 6004, {"param": "offset"})
+        if error is not None:
+            return Response(error, status.HTTP_400_BAD_REQUEST)
+
         try:
             order = Order.objects.get(id=order_id)
-        except (Order.DoesNotExist, ValueError):
+        except Order.DoesNotExist:
             return Response(new_error(6000), status=status.HTTP_404_NOT_FOUND)
 
         if not (request.user == order.maker or request.user == order.taker):
@@ -137,9 +146,17 @@ class ChatView(viewsets.ViewSet):
         if order_id is None:
             return Response(new_error(6000), status.HTTP_400_BAD_REQUEST)
 
+        order_id, error = parse_int_param(order_id, 6004, {"param": "order_id"})
+        if error is not None:
+            return Response(error, status.HTTP_400_BAD_REQUEST)
+
+        offset, error = parse_int_param(offset, 6004, {"param": "offset"})
+        if error is not None:
+            return Response(error, status.HTTP_400_BAD_REQUEST)
+
         try:
             order = Order.objects.get(id=order_id)
-        except (Order.DoesNotExist, ValueError):
+        except Order.DoesNotExist:
             return Response(new_error(6000), status=status.HTTP_404_NOT_FOUND)
 
         if not (request.user == order.maker or request.user == order.taker):
