@@ -1224,3 +1224,45 @@ msgstr "Pakia na uthibitishe risiti (.eml / .pdf)"
 
 msgid "Выберите файл квитанции (.eml или .pdf) перед отправкой."
 msgstr "Chagua faili ya risiti (.eml au .pdf) kabla ya kutuma."
+
+msgid "Кабинет арбитра"
+msgstr "Chumba cha Msuluhishi"
+
+msgid "Код платежа"
+msgstr "Msimbo wa malipo"
+
+msgid "Вынести решение по спору (1 клик)"
+msgstr "Toa uamuzi wa mgogoro (bofya 1)"
+
+msgid "Покупатель прав (успешная сделка)"
+msgstr "Mnunuzi yuko sahihi (biashara imefanikiwa)"
+
+msgid "Победа мейкера"
+msgstr "Maker anashinda"
+
+msgid "Победа тейкера"
+msgstr "Taker anashinda"
+
+msgid "Вернуть всё без штрафов"
+msgstr "Rudisha vyote bila faini"
+
+msgid "Вы уверены? Средства будут распределены необратимо."
+msgstr "Una uhakika? Fedha zitasambazwa bila kurudishwa."
+
+msgid "Запрос к"
+msgstr "Ombi kwa"
+
+msgid "например: запросить квитанцию или подтверждение"
+msgstr "k.m. omba risiti au uthibitisho"
+
+msgid "Отправить"
+msgstr "Tuma kwa"
+
+msgid "Некорректное действие арбитража."
+msgstr "Kitendo batili cha usuluhishi."
+
+msgid "Да"
+msgstr "Ndiyo"
+
+msgid "Нет"
+msgstr "Hapana"

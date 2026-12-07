@@ -1235,3 +1235,45 @@ msgstr "Beleg hochladen & prüfen (.eml / .pdf)"
 msgid "Выберите файл квитанции (.eml или .pdf) перед отправкой."
 msgstr ""
 "Bitte wählen Sie vor dem Absenden eine Belegdatei (.eml oder .pdf) aus."
+
+msgid "Кабинет арбитра"
+msgstr "Schlichtungscockpit"
+
+msgid "Код платежа"
+msgstr "Zahlungscode"
+
+msgid "Вынести решение по спору (1 клик)"
+msgstr "Streitfall entscheiden (1-Klick)"
+
+msgid "Покупатель прав (успешная сделка)"
+msgstr "Käufer hat Recht (erfolgreicher Handel)"
+
+msgid "Победа мейкера"
+msgstr "Maker gewinnt"
+
+msgid "Победа тейкера"
+msgstr "Taker gewinnt"
+
+msgid "Вернуть всё без штрафов"
+msgstr "Alles ohne Strafen zurückerstatten"
+
+msgid "Вы уверены? Средства будут распределены необратимо."
+msgstr "Sind Sie sicher? Die Mittel werden unwiderruflich ausgezahlt."
+
+msgid "Запрос к"
+msgstr "Anfrage an"
+
+msgid "например: запросить квитанцию или подтверждение"
+msgstr "z. B. Beleg oder Bestätigung anfordern"
+
+msgid "Отправить"
+msgstr "Senden an"
+
+msgid "Некорректное действие арбитража."
+msgstr "Ungültige Schlichtungsaktion."
+
+msgid "Да"
+msgstr "Ja"
+
+msgid "Нет"
+msgstr "Nein"

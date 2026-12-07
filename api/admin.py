@@ -167,47 +167,41 @@ class OrderAdmin(AdminChangeLinksMixin, ModelAdmin):
             _("Параметры сделки"),
             {
                 "fields": (
-                    "status",
-                    "type",
-                    "currency",
-                    "amount",
-                    "satoshis",
-                    "payment_method",
-                    "reference",
-                    "maker",
-                    "taker",
+                    ("status", "type"),
+                    ("currency", "amount", "satoshis"),
+                    ("maker", "taker"),
+                    ("payment_method", "reference"),
                 ),
+                "classes": ("tab",),
             },
         ),
         (
             _("Заявления сторон спора"),
             {
                 "fields": (
-                    "is_disputed",
-                    "is_fiat_sent",
+                    ("is_disputed", "is_fiat_sent"),
                     "maker_statement",
                     "taker_statement",
                 ),
+                "classes": ("tab",),
             },
         ),
         (
             _("Залоги и платежи эскроу"),
             {
                 "fields": (
-                    "maker_bond",
-                    "taker_bond",
-                    "trade_escrow",
-                    "payout",
+                    ("maker_bond", "taker_bond"),
+                    ("trade_escrow", "payout"),
                     "payout_tx",
                 ),
-                "classes": ("collapse",),
+                "classes": ("tab",),
             },
         ),
         (
             _("Логи аудита"),
             {
                 "fields": ("_logs",),
-                "classes": ("collapse",),
+                "classes": ("tab",),
             },
         ),
     )
@@ -588,13 +582,12 @@ class OrderAdmin(AdminChangeLinksMixin, ModelAdmin):
                 f'  <div style="flex-grow: 1; max-height: 240px; min-height: 80px; overflow-y: auto; margin-bottom: 10px; padding-right: 4px;">'
                 f'    {chat_history}'
                 f'  </div>'
-                f'  <form method="POST" action="{action_url}" style="display: flex; flex-direction: column; gap: 6px;">'
-                f'    <input type="hidden" name="party" value="{party_code}">'
-                f'    <textarea name="message_text" rows="2" placeholder="Запрос к {party_name} (например: запросить квитанцию или подтверждение)..." style="width: 100%; box-sizing: border-box; background: #1e293b; color: #f8fafc; border: 1px solid #475569; border-radius: 6px; padding: 8px; font-size: 12px; resize: vertical; outline: none;"></textarea>'
-                f'    <button type="submit" style="align-self: flex-end; background: {accent_color}; color: white; font-weight: 600; font-size: 11px; padding: 6px 12px; border-radius: 6px; border: none; cursor: pointer; display: flex; align-items: center; gap: 4px;">'
-                f'      💬 Отправить {party_name}'
+                f'  <div style="display: flex; flex-direction: column; gap: 6px;">'
+                f'    <textarea name="message_{party_code}" rows="2" placeholder="{_("Запрос к")} {party_name} ({_("например: запросить квитанцию или подтверждение")})..." style="width: 100%; box-sizing: border-box; background: #1e293b; color: #f8fafc; border: 1px solid #475569; border-radius: 6px; padding: 8px; font-size: 12px; resize: vertical; outline: none;"></textarea>'
+                f'    <button type="submit" formaction="{action_url}" formmethod="POST" name="party" value="{party_code}" style="align-self: flex-end; background: {accent_color}; color: white; font-weight: 600; font-size: 11px; padding: 6px 12px; border-radius: 6px; border: none; cursor: pointer; display: flex; align-items: center; gap: 4px;">'
+                f'      💬 {_("Отправить")} {party_name}'
                 f'    </button>'
-                f'  </form>'
+                f'  </div>'
                 f'</div>'
             )
 
@@ -626,18 +619,62 @@ class OrderAdmin(AdminChangeLinksMixin, ModelAdmin):
         </div>
         """
 
+        resolve_url = reverse("admin:order_resolve_dispute", args=[obj.id])
+        buyer_user = obj.maker if maker_is_buyer else obj.taker
+        seller_user = obj.taker if maker_is_buyer else obj.maker
+        buyer_name = escape(buyer_user.username) if buyer_user else "—"
+        seller_name = escape(seller_user.username) if seller_user else "—"
+        type_badge_txt = _("ПОКУПКА") if obj.type == 0 else _("ПРОДАЖА")
+        type_badge_bg = "#064e3b" if obj.type == 0 else "#1e3a5f"
+        type_badge_fg = "#34d399" if obj.type == 0 else "#60a5fa"
+        fiat_sent_txt = _("Да") if obj.is_fiat_sent else _("Нет")
+        fiat_sent_color = "#34d399" if obj.is_fiat_sent else "#94a3b8"
+
+        if obj.is_disputed and obj.status in [Order.Status.DIS, Order.Status.WFR]:
+            confirm_ok = _("Вы уверены? Средства будут распределены необратимо.")
+            verdict_buttons_html = f"""
+            <div style="background: #0b1120; border: 1px solid #334155; border-radius: 8px; padding: 12px 14px; margin-top: 4px;">
+                <div style="font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 8px;">⚡ {_("Вынести решение по спору (1 клик)")}:</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <button type="submit" formaction="{resolve_url}" formmethod="POST" name="verdict_action" value="successful_trade" onclick="return confirm('{confirm_ok}')" style="background: #059669; color: #ffffff; font-weight: 700; font-size: 12px; padding: 8px 14px; border-radius: 6px; border: none; cursor: pointer;">
+                        ✅ {_("Покупатель прав (успешная сделка)")}
+                    </button>
+                    <button type="submit" formaction="{resolve_url}" formmethod="POST" name="verdict_action" value="maker_wins" onclick="return confirm('{confirm_ok}')" style="background: #2563eb; color: #ffffff; font-weight: 700; font-size: 12px; padding: 8px 14px; border-radius: 6px; border: none; cursor: pointer;">
+                        🏆 {_("Победа мейкера")}
+                    </button>
+                    <button type="submit" formaction="{resolve_url}" formmethod="POST" name="verdict_action" value="taker_wins" onclick="return confirm('{confirm_ok}')" style="background: #db2777; color: #ffffff; font-weight: 700; font-size: 12px; padding: 8px 14px; border-radius: 6px; border: none; cursor: pointer;">
+                        🏆 {_("Победа тейкера")}
+                    </button>
+                    <button type="submit" formaction="{resolve_url}" formmethod="POST" name="verdict_action" value="return_everything" onclick="return confirm('{confirm_ok}')" style="background: #475569; color: #f8fafc; font-weight: 700; font-size: 12px; padding: 8px 14px; border-radius: 6px; border: none; cursor: pointer;">
+                        ↩️ {_("Вернуть всё без штрафов")}
+                    </button>
+                </div>
+            </div>
+            """
+        else:
+            verdict_buttons_html = ""
+
         cockpit_box = f"""
-        <div style="background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 18px; margin-bottom: 12px; font-family: system-ui, -apple-system, sans-serif;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid #334155; padding-bottom: 10px;">
-                <span style="font-size: 16px; font-weight: 700; color: #f8fafc;">🚨 Кабинет арбитра: Сделка #{obj.id} ({obj.amount} {obj.currency} / {obj.satoshis} sats)</span>
-                <span style="font-size: 13px; color: #94a3b8;">Статус: <b style="color: #fbbf24;">{obj.get_status_display()}</b></span>
+        <div style="background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 18px; margin-bottom: 8px; font-family: system-ui, -apple-system, sans-serif;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; border-bottom: 1px solid #334155; padding-bottom: 10px;">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                    <span style="font-size: 16px; font-weight: 700; color: #f8fafc;">🚨 {_("Кабинет арбитра")}: #{obj.id}</span>
+                    <span style="background: {type_badge_bg}; color: {type_badge_fg}; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;">{type_badge_txt}</span>
+                    <span style="font-size: 14px; font-weight: 700; color: #e2e8f0;">{obj.amount} {obj.currency} / {obj.satoshis} sats</span>
+                    <span style="font-size: 12px; color: #94a3b8;">({escape(obj.payment_method or '')})</span>
+                </div>
+                <span style="font-size: 13px; color: #94a3b8;">{_("Статус")}: <b style="color: #fbbf24;">{obj.get_status_display()}</b></span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: #cbd5e1; background: #1e293b; padding: 8px 12px; border-radius: 8px; margin-bottom: 12px;">
+                <span>🛒 <b>{_("Покупатель")}:</b> {buyer_name} ({maker_role if maker_is_buyer else taker_role})</span>
+                <span>💸 <b>{_("Продавец")}:</b> {seller_name} ({taker_role if maker_is_buyer else maker_role})</span>
+                <span>📨 <b>{_("Фиат отправлен")}:</b> <b style="color:{fiat_sent_color};">{fiat_sent_txt}</b></span>
+                <span>🔖 <b>{_("Код платежа")}:</b> <code style="background:#0f172a;padding:1px 5px;border-radius:4px;color:#38bdf8;">ROBO-{obj.id}</code></span>
             </div>
             {rec_html}
             {receipt_html}
             {channels_html}
-            <div style="font-size: 12px; color: #94a3b8; padding-top: 6px;">
-                💡 <b>Быстрое разрешение:</b> выберите необходимое действие в выпадающем меню <i>«Действие»</i> списка сделок (например, <i>«⚡ Применить рекомендуемый вердикт арбитража (1 клик)»</i> или <i>«Разрешить спор: победа мейкера»</i>).
-            </div>
+            {verdict_buttons_html}
         </div>
         """
         return mark_safe(cockpit_box)
@@ -718,6 +755,11 @@ class OrderAdmin(AdminChangeLinksMixin, ModelAdmin):
                 self.admin_site.admin_view(self.upload_dispute_receipt_view),
                 name="order_upload_dispute_receipt",
             ),
+            path(
+                "<path:object_id>/resolve_dispute/",
+                self.admin_site.admin_view(self.resolve_dispute_view),
+                name="order_resolve_dispute",
+            ),
         ]
         return custom_urls + urls
 
@@ -732,7 +774,10 @@ class OrderAdmin(AdminChangeLinksMixin, ModelAdmin):
 
         order = get_object_or_404(Order, pk=object_id)
         party = request.POST.get("party", "").strip()
-        message_text = request.POST.get("message_text", "").strip()
+        message_text = (
+            request.POST.get(f"message_{party}", "")
+            or request.POST.get("message_text", "")
+        ).strip()
         if not message_text:
             self.message_user(request, "Текст сообщения не может быть пустым.", messages.WARNING)
             return redirect(f"/coordinator/api/order/{object_id}/change/")
@@ -811,6 +856,35 @@ class OrderAdmin(AdminChangeLinksMixin, ModelAdmin):
                 messages.WARNING,
             )
 
+        return redirect(f"/coordinator/api/order/{object_id}/change/")
+
+    def resolve_dispute_view(self, request, object_id):
+        from django.http import HttpResponseForbidden
+        from django.shortcuts import get_object_or_404, redirect
+        from api.dispute_automation import DisputeAutomationService
+
+        if request.method != "POST":
+            return redirect(f"/coordinator/api/order/{object_id}/change/")
+        if not (request.user.is_authenticated and request.user.is_staff):
+            return HttpResponseForbidden("Access denied")
+
+        order = get_object_or_404(Order, pk=object_id)
+        action = request.POST.get("verdict_action", "").strip()
+        if action not in ["successful_trade", "maker_wins", "taker_wins", "return_everything"]:
+            self.message_user(request, _("Некорректное действие арбитража."), messages.ERROR)
+            return redirect(f"/coordinator/api/order/{object_id}/change/")
+
+        username = request.user.username if hasattr(request, "user") else "admin"
+        success, msg = DisputeAutomationService.apply_resolution(
+            order,
+            action=action,
+            actor=f"admin_cockpit_{username}",
+            reason="Manual arbitrator verdict from Dispute Cockpit",
+        )
+        if success:
+            self.message_user(request, f"✓ {msg}", messages.SUCCESS)
+        else:
+            self.message_user(request, f"⚠️ {msg}", messages.ERROR)
         return redirect(f"/coordinator/api/order/{object_id}/change/")
 
     actions = [

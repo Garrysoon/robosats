@@ -1235,3 +1235,45 @@ msgstr "Subir y verificar recibo (.eml / .pdf)"
 
 msgid "Выберите файл квитанции (.eml или .pdf) перед отправкой."
 msgstr "Seleccione un archivo de recibo (.eml o .pdf) antes de enviar."
+
+msgid "Кабинет арбитра"
+msgstr "Cabina del árbitro"
+
+msgid "Код платежа"
+msgstr "Código de pago"
+
+msgid "Вынести решение по спору (1 клик)"
+msgstr "Emitir fallo de disputa (1 clic)"
+
+msgid "Покупатель прав (успешная сделка)"
+msgstr "El comprador tiene razón (operación exitosa)"
+
+msgid "Победа мейкера"
+msgstr "Gana el creador"
+
+msgid "Победа тейкера"
+msgstr "Gana el tomador"
+
+msgid "Вернуть всё без штрафов"
+msgstr "Devolver todo sin penalización"
+
+msgid "Вы уверены? Средства будут распределены необратимо."
+msgstr "¿Está seguro? Los fondos se distribuirán de forma irreversible."
+
+msgid "Запрос к"
+msgstr "Consulta a"
+
+msgid "например: запросить квитанцию или подтверждение"
+msgstr "ej.: solicitar recibo o confirmación"
+
+msgid "Отправить"
+msgstr "Enviar a"
+
+msgid "Некорректное действие арбитража."
+msgstr "Acción de arbitraje inválida."
+
+msgid "Да"
+msgstr "Sí"
+
+msgid "Нет"
+msgstr "No"
