@@ -549,3 +549,243 @@ msgstr "Kichina cha Jadi (Kikantoni)"
 
 msgid "Simplified Chinese"
 msgstr "Kichina Kilichorahisishwa"
+
+msgid "Waiting for trade collateral and buyer invoice"
+msgstr "Inasubiri dhamana ya biashara na ankara ya mnunuzi"
+
+msgid "Waiting only for seller trade collateral"
+msgstr "Inasubiri dhamana ya muuzaji pekee"
+
+msgid "Waiting only for buyer invoice"
+msgstr "Inasubiri ankara ya mnunuzi pekee"
+
+msgid "Sending fiat - In chatroom"
+msgstr "Inatuma fiat — Kwenye chumba cha mazungumzo"
+
+msgid "Fiat sent - In chatroom"
+msgstr "Fiat imetumwa — Kwenye chumba cha mazungumzo"
+
+msgid "Failed lightning network routing"
+msgstr "Upitishaji wa mtandao wa Lightning umeshindwa"
+
+msgid "Wait for dispute resolution"
+msgstr "Inasubiri uamuzi wa mgogoro"
+
+msgid "Waiting for deposit"
+msgstr "Inasubiri amana"
+
+msgid "Escrow funded"
+msgstr "Escrow imefadhiliwa"
+
+msgid "Released to buyer (cooperative)"
+msgstr "Imetolewa kwa mnunuzi (ushirikiano)"
+
+msgid "Arbitrated by coordinator"
+msgstr "Imesuluhishwa na mratibu"
+
+msgid "Refunded to seller"
+msgstr "Imerudishwa kwa muuzaji"
+
+msgid "Coordinator Node"
+msgstr "Nodi ya Mratibu"
+
+msgid "Coordinator Nodes"
+msgstr "Nodi za Waratibu"
+
+msgid "Coordinator Check Log"
+msgstr "Kumbukumbu ya Ukaguzi wa Mtandao"
+
+msgid "Coordinator Check Logs"
+msgstr "Kumbukumbu za Ukaguzi wa Mtandao"
+
+msgid "Market tick"
+msgstr "Kipimo cha soko"
+
+msgid "Market ticks"
+msgstr "Vipimo vya soko"
+
+msgid "Accounting day"
+msgstr "Siku ya uhasibu"
+
+msgid "Balance log"
+msgstr "Kumbukumbu ya salio"
+
+msgid "Online"
+msgstr "Mtandaoni"
+
+msgid "Degraded"
+msgstr "Imepungua ubora"
+
+msgid "Offline"
+msgstr "Nje ya mtandao"
+
+msgid "24h Uptime"
+msgstr "Muda wa kufanya kazi 24h"
+
+msgid "Active"
+msgstr "Inafanya kazi"
+
+msgid "Inactive"
+msgstr "Haifanyi kazi"
+
+msgid "Created"
+msgstr "Imeundwa"
+
+msgid "Error"
+msgstr "Hitilafu"
+
+msgid "Last Checked At"
+msgstr "Ilipimwa mwisho"
+
+msgid "Last Status"
+msgstr "Hali ya mwisho"
+
+msgid "Processed Receipts Count"
+msgstr "Idadi ya risiti zilizochakatwa"
+
+msgid "IMAP Host"
+msgstr "Seva ya IMAP"
+
+msgid "IMAP Port"
+msgstr "Lango la IMAP"
+
+msgid "Username / Login"
+msgstr "Jina la mtumiaji / Barua pepe"
+
+msgid "Password / App Token"
+msgstr "Nenosiri / Tokeni ya programu"
+
+msgid "Use SSL/TLS"
+msgstr "Tumia SSL/TLS"
+
+msgid "Mailbox Folder"
+msgstr "Folda ya kisanduku"
+
+msgid "Public Receipt Email"
+msgstr "Barua pepe ya umma kwa risiti"
+
+msgid ""
+"IMAP server hostname (e.g., imap.yandex.ru, imap.gmail.com, imap.mail.ru)"
+msgstr "Jina la seva ya IMAP (k.m. imap.gmail.com)"
+
+msgid "IMAP server port (usually 993 for SSL)"
+msgstr "Lango la seva ya IMAP (kwa kawaida 993 kwa SSL)"
+
+msgid "Connect using SSL/TLS encryption"
+msgstr "Unganisha kwa usimbaji fiche wa SSL/TLS"
+
+msgid "Email address / login used to authenticate with IMAP server"
+msgstr "Anwani ya barua pepe / jina la kuingia kwenye seva ya IMAP"
+
+msgid "IMAP App Password or secret key"
+msgstr "Nenosiri la programu ya IMAP au ufunguo wa siri"
+
+msgid "IMAP mailbox folder to inspect for unread bank receipts"
+msgstr "Folda ya kukagua risiti za benki ambazo hazijasomwa"
+
+msgid ""
+"Public email address shown to traders in order view (e.g., "
+"pay@coordinator.org)"
+msgstr "Barua pepe ya umma inayoonyeshwa kwa wafanyabiashara"
+
+msgid "Enable or disable automated polling for this mailbox"
+msgstr "Washa au zima ukaguzi wa kiotomatiki wa kisanduku hiki"
+
+msgid "Check health of selected coordinators now"
+msgstr "Kagua hali ya waratibu waliochaguliwa sasa"
+
+msgid "Sync coordinators from federation.json"
+msgstr "Landanisha waratibu kutoka federation.json"
+
+msgid "Compute median trade completion time"
+msgstr "Kokotoa muda wa wastani wa kukamilisha biashara"
+
+msgid "⚡ Apply recommended arbitration verdict (1-Click)"
+msgstr "⚡ Tekeleza uamuzi wa usuluhishi uliopendekezwa (Bofya 1)"
+
+msgid "📥 Poll unread receipts now"
+msgstr "📥 Soma risiti mpya sasa"
+
+msgid "🔌 Test IMAP connection"
+msgstr "🔌 Jaribu muunganisho wa IMAP"
+
+msgid "🚨 Dispute Cockpit"
+msgstr "🚨 Chumba cha Usuluhishi"
+
+msgid "Django site admin"
+msgstr "Utawala wa RoboSats"
+
+msgid "Forgotten your password or username?"
+msgstr "Umesahau nenosiri au jina la mtumiaji?"
+
+msgid "Банковский чек (DKIM/PDF)"
+msgstr "Risiti ya benki (DKIM/PDF)"
+
+msgid "Залоги и платежи эскроу"
+msgstr "Dhamana na malipo ya escrow"
+
+msgid "Заявления сторон спора"
+msgstr "Maelezo ya pande za mgogoro"
+
+msgid "Координатор (Арбитр)"
+msgstr "Mratibu (Msuluhishi)"
+
+msgid "Логи аудита"
+msgstr "Kumbukumbu za ukaguzi"
+
+msgid "Мейкер"
+msgstr "Muundaji (Maker)"
+
+msgid "Тейкер"
+msgstr "Mchukuzi (Taker)"
+
+msgid "Определяет изолированный канал диалога: с Мейкером или с Тейкером."
+msgstr "Inafafanua njia ya mazungumzo: na Maker au Taker."
+
+msgid "Основное API RoboSats"
+msgstr "API Kuu ya RoboSats"
+
+msgid "Параметры сделки"
+msgstr "Vigezo vya biashara"
+
+msgid "Пользователь"
+msgstr "Mtumiaji"
+
+msgid "Сделка"
+msgstr "Biashara"
+
+msgid "Сообщение спора"
+msgstr "Ujumbe wa mgogoro"
+
+msgid "Сообщения споров"
+msgstr "Ujumbe wa migogoro"
+
+msgid "Участник сделки"
+msgstr "Mshiriki wa biashara"
+
+msgid "Финансовый контроль и аудит"
+msgstr "Udhibiti wa kifedha na ukaguzi"
+
+msgid "Чат сделок"
+msgstr "Mazungumzo ya biashara"
+
+msgid "🚨 ПУЛЬТ АРБИТРАЖА СПОРА (DISPUTE COCKPIT)"
+msgstr "🚨 CHUMBA CHA USULUHISHI (DISPUTE COCKPIT)"
+
+msgid "Русский (Russian)"
+msgstr "Русский (Kirusi)"
+
+msgid "Español (Spanish)"
+msgstr "Español (Kihispania)"
+
+msgid "Deutsch (German)"
+msgstr "Deutsch (Kijerumani)"
+
+msgid "Kiswahili (Swahili)"
+msgstr "Kiswahili (Swahili)"
+
+msgid "简体中文 (Simplified Chinese)"
+msgstr "简体中文 (Kichina Rahisi)"
+
+msgid "繁體中文 / 粵語 (Traditional Chinese / Cantonese)"
+msgstr "繁體中文 / 粵語 (Kichina cha Jadi)"

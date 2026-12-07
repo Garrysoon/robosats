@@ -548,3 +548,245 @@ msgstr "Традиционный китайский (Кантонский)"
 
 msgid "Simplified Chinese"
 msgstr "Упрощенный китайский"
+
+msgid "Waiting for trade collateral and buyer invoice"
+msgstr "Ожидание эскроу продавца и инвойса покупателя"
+
+msgid "Waiting only for seller trade collateral"
+msgstr "Ожидание только эскроу продавца"
+
+msgid "Waiting only for buyer invoice"
+msgstr "Ожидание только инвойса покупателя"
+
+msgid "Sending fiat - In chatroom"
+msgstr "Отправка фиата — В чате"
+
+msgid "Fiat sent - In chatroom"
+msgstr "Фиат отправлен — В чате"
+
+msgid "Failed lightning network routing"
+msgstr "Ошибка маршрутизации в сети Lightning"
+
+msgid "Wait for dispute resolution"
+msgstr "Ожидание решения по спору"
+
+msgid "Waiting for deposit"
+msgstr "Ожидание депозита"
+
+msgid "Escrow funded"
+msgstr "Эскроу профинансирован"
+
+msgid "Released to buyer (cooperative)"
+msgstr "Выплачено покупателю (кооперативно)"
+
+msgid "Arbitrated by coordinator"
+msgstr "Арбитраж координатора"
+
+msgid "Refunded to seller"
+msgstr "Возвращено продавцу"
+
+msgid "Coordinator Node"
+msgstr "Нода координатора"
+
+msgid "Coordinator Nodes"
+msgstr "Ноды координаторов"
+
+msgid "Coordinator Check Log"
+msgstr "Лог проверки сети"
+
+msgid "Coordinator Check Logs"
+msgstr "Логи проверок сети"
+
+msgid "Market tick"
+msgstr "Рыночный тик"
+
+msgid "Market ticks"
+msgstr "Рыночные тики"
+
+msgid "Accounting day"
+msgstr "День бухучета"
+
+msgid "Balance log"
+msgstr "Лог баланса"
+
+msgid "Online"
+msgstr "В сети"
+
+msgid "Degraded"
+msgstr "Нестабилен"
+
+msgid "Offline"
+msgstr "Не в сети"
+
+msgid "24h Uptime"
+msgstr "Аптайм 24ч"
+
+msgid "Active"
+msgstr "Активен"
+
+msgid "Inactive"
+msgstr "Отключен"
+
+msgid "Created"
+msgstr "Создан"
+
+msgid "Error"
+msgstr "Ошибка"
+
+msgid "Last Checked At"
+msgstr "Последняя проверка"
+
+msgid "Last Status"
+msgstr "Последний статус"
+
+msgid "Processed Receipts Count"
+msgstr "Обработано чеков"
+
+msgid "IMAP Host"
+msgstr "Хост IMAP"
+
+msgid "IMAP Port"
+msgstr "Порт IMAP"
+
+msgid "Username / Login"
+msgstr "Логин / Email"
+
+msgid "Password / App Token"
+msgstr "Пароль / Токен приложения"
+
+msgid "Use SSL/TLS"
+msgstr "Использовать SSL/TLS"
+
+msgid "Mailbox Folder"
+msgstr "Папка ящика"
+
+msgid "Public Receipt Email"
+msgstr "Публичный email для чеков"
+
+msgid ""
+"IMAP server hostname (e.g., imap.yandex.ru, imap.gmail.com, imap.mail.ru)"
+msgstr ""
+"Адрес IMAP-сервера (например, imap.yandex.ru, imap.gmail.com, imap.mail.ru)"
+
+msgid "IMAP server port (usually 993 for SSL)"
+msgstr "Порт IMAP-сервера (обычно 993 для SSL)"
+
+msgid "Connect using SSL/TLS encryption"
+msgstr "Подключаться с шифрованием SSL/TLS"
+
+msgid "Email address / login used to authenticate with IMAP server"
+msgstr "Email / логин для авторизации на IMAP-сервере"
+
+msgid "IMAP App Password or secret key"
+msgstr "Пароль приложения IMAP или секретный ключ"
+
+msgid "IMAP mailbox folder to inspect for unread bank receipts"
+msgstr "Папка почтового ящика для поиска непрочитанных чеков"
+
+msgid ""
+"Public email address shown to traders in order view (e.g., "
+"pay@coordinator.org)"
+msgstr ""
+"Публичный email для трейдеров в сделке (например, pay@coordinator.org)"
+
+msgid "Enable or disable automated polling for this mailbox"
+msgstr "Включить или отключить автоматический опрос этого ящика"
+
+msgid "Check health of selected coordinators now"
+msgstr "Проверить состояние выбранных координаторов сейчас"
+
+msgid "Sync coordinators from federation.json"
+msgstr "Синхронизировать координаторов из federation.json"
+
+msgid "Compute median trade completion time"
+msgstr "Рассчитать медианное время завершения сделки"
+
+msgid "⚡ Apply recommended arbitration verdict (1-Click)"
+msgstr "⚡ Применить рекомендуемый вердикт арбитража (1 клик)"
+
+msgid "📥 Poll unread receipts now"
+msgstr "📥 Проверить новые чеки сейчас"
+
+msgid "🔌 Test IMAP connection"
+msgstr "🔌 Проверить IMAP-подключение"
+
+msgid "🚨 Dispute Cockpit"
+msgstr "🚨 Пульт арбитража"
+
+msgid "Django site admin"
+msgstr "Панель администратора RoboSats"
+
+msgid "Forgotten your password or username?"
+msgstr "Забыли пароль или имя пользователя?"
+
+msgid "Банковский чек (DKIM/PDF)"
+msgstr "Банковский чек (DKIM/PDF)"
+
+msgid "Залоги и платежи эскроу"
+msgstr "Залоги и платежи эскроу"
+
+msgid "Заявления сторон спора"
+msgstr "Заявления сторон спора"
+
+msgid "Координатор (Арбитр)"
+msgstr "Координатор (Арбитр)"
+
+msgid "Логи аудита"
+msgstr "Логи аудита"
+
+msgid "Мейкер"
+msgstr "Мейкер"
+
+msgid "Тейкер"
+msgstr "Тейкер"
+
+msgid "Определяет изолированный канал диалога: с Мейкером или с Тейкером."
+msgstr "Определяет изолированный канал диалога: с Мейкером или с Тейкером."
+
+msgid "Основное API RoboSats"
+msgstr "Основное API RoboSats"
+
+msgid "Параметры сделки"
+msgstr "Параметры сделки"
+
+msgid "Пользователь"
+msgstr "Пользователь"
+
+msgid "Сделка"
+msgstr "Сделка"
+
+msgid "Сообщение спора"
+msgstr "Сообщение спора"
+
+msgid "Сообщения споров"
+msgstr "Сообщения споров"
+
+msgid "Участник сделки"
+msgstr "Участник сделки"
+
+msgid "Финансовый контроль и аудит"
+msgstr "Финансовый контроль и аудит"
+
+msgid "Чат сделок"
+msgstr "Чат сделок"
+
+msgid "🚨 ПУЛЬТ АРБИТРАЖА СПОРА (DISPUTE COCKPIT)"
+msgstr "🚨 ПУЛЬТ АРБИТРАЖА СПОРА (DISPUTE COCKPIT)"
+
+msgid "Русский (Russian)"
+msgstr "Русский (Russian)"
+
+msgid "Español (Spanish)"
+msgstr "Español (Испанский)"
+
+msgid "Deutsch (German)"
+msgstr "Deutsch (Немецкий)"
+
+msgid "Kiswahili (Swahili)"
+msgstr "Kiswahili (Суахили)"
+
+msgid "简体中文 (Simplified Chinese)"
+msgstr "简体中文 (Упр. китайский)"
+
+msgid "繁體中文 / 粵語 (Traditional Chinese / Cantonese)"
+msgstr "繁體中文 / 粵語 (Трад. китайский)"

@@ -548,3 +548,243 @@ msgstr "繁體中文 / 粵語"
 
 msgid "Simplified Chinese"
 msgstr "簡體中文"
+
+msgid "Waiting for trade collateral and buyer invoice"
+msgstr "等待賣方託管資金與買方發票"
+
+msgid "Waiting only for seller trade collateral"
+msgstr "僅等待賣方託管資金"
+
+msgid "Waiting only for buyer invoice"
+msgstr "僅等待買方發票"
+
+msgid "Sending fiat - In chatroom"
+msgstr "法幣匯款中 — 聊天室溝通"
+
+msgid "Fiat sent - In chatroom"
+msgstr "法幣已發送 — 聊天室溝通"
+
+msgid "Failed lightning network routing"
+msgstr "閃電網絡路由失敗"
+
+msgid "Wait for dispute resolution"
+msgstr "等待爭議仲裁結果"
+
+msgid "Waiting for deposit"
+msgstr "等待充值入金"
+
+msgid "Escrow funded"
+msgstr "託管合約已注資"
+
+msgid "Released to buyer (cooperative)"
+msgstr "已協商釋放給買方"
+
+msgid "Arbitrated by coordinator"
+msgstr "協調者已仲裁執行"
+
+msgid "Refunded to seller"
+msgstr "已退還給賣方"
+
+msgid "Coordinator Node"
+msgstr "協調者節點"
+
+msgid "Coordinator Nodes"
+msgstr "協調者節點"
+
+msgid "Coordinator Check Log"
+msgstr "網絡檢查日誌"
+
+msgid "Coordinator Check Logs"
+msgstr "網絡檢查日誌"
+
+msgid "Market tick"
+msgstr "市場行情點"
+
+msgid "Market ticks"
+msgstr "市場行情點"
+
+msgid "Accounting day"
+msgstr "會計結算日"
+
+msgid "Balance log"
+msgstr "餘額日誌"
+
+msgid "Online"
+msgstr "在線"
+
+msgid "Degraded"
+msgstr "效能下降"
+
+msgid "Offline"
+msgstr "離線"
+
+msgid "24h Uptime"
+msgstr "24 小時在線率"
+
+msgid "Active"
+msgstr "啟用"
+
+msgid "Inactive"
+msgstr "停用"
+
+msgid "Created"
+msgstr "建立時間"
+
+msgid "Error"
+msgstr "錯誤"
+
+msgid "Last Checked At"
+msgstr "最後檢查時間"
+
+msgid "Last Status"
+msgstr "最後狀態"
+
+msgid "Processed Receipts Count"
+msgstr "已處理憑證數"
+
+msgid "IMAP Host"
+msgstr "IMAP 主機"
+
+msgid "IMAP Port"
+msgstr "IMAP 連接埠"
+
+msgid "Username / Login"
+msgstr "用戶名 / 帳號"
+
+msgid "Password / App Token"
+msgstr "密碼 / 應用程式金鑰"
+
+msgid "Use SSL/TLS"
+msgstr "使用 SSL/TLS 加密"
+
+msgid "Mailbox Folder"
+msgstr "郵件資料夾"
+
+msgid "Public Receipt Email"
+msgstr "公開收據信箱"
+
+msgid ""
+"IMAP server hostname (e.g., imap.yandex.ru, imap.gmail.com, imap.mail.ru)"
+msgstr "IMAP 伺服器主機名（例如 imap.gmail.com）"
+
+msgid "IMAP server port (usually 993 for SSL)"
+msgstr "IMAP 伺服器連接埠（SSL 通常為 993）"
+
+msgid "Connect using SSL/TLS encryption"
+msgstr "使用 SSL/TLS 加密連線"
+
+msgid "Email address / login used to authenticate with IMAP server"
+msgstr "用於登入 IMAP 伺服器的電子郵件帳號"
+
+msgid "IMAP App Password or secret key"
+msgstr "IMAP 應用程式專用密碼或金鑰"
+
+msgid "IMAP mailbox folder to inspect for unread bank receipts"
+msgstr "要檢查未讀銀行收據的信箱資料夾"
+
+msgid ""
+"Public email address shown to traders in order view (e.g., "
+"pay@coordinator.org)"
+msgstr "訂單頁面顯示給交易者的公開收據信箱"
+
+msgid "Enable or disable automated polling for this mailbox"
+msgstr "啟用或停用此信箱的自動輪詢檢查"
+
+msgid "Check health of selected coordinators now"
+msgstr "立即檢查所選協調者節點狀態"
+
+msgid "Sync coordinators from federation.json"
+msgstr "從 federation.json 同步協調者清單"
+
+msgid "Compute median trade completion time"
+msgstr "計算交易完成時間中位數"
+
+msgid "⚡ Apply recommended arbitration verdict (1-Click)"
+msgstr "⚡ 一鍵套用建議仲裁裁決"
+
+msgid "📥 Poll unread receipts now"
+msgstr "📥 立即檢查未讀收據郵件"
+
+msgid "🔌 Test IMAP connection"
+msgstr "🔌 測試 IMAP 連線"
+
+msgid "🚨 Dispute Cockpit"
+msgstr "🚨 爭議仲裁台"
+
+msgid "Django site admin"
+msgstr "RoboSats 管理後台"
+
+msgid "Forgotten your password or username?"
+msgstr "忘記密碼或用戶名？"
+
+msgid "Банковский чек (DKIM/PDF)"
+msgstr "銀行憑證 (DKIM/PDF)"
+
+msgid "Залоги и платежи эскроу"
+msgstr "保證金與託管支付"
+
+msgid "Заявления сторон спора"
+msgstr "爭議雙方陳述"
+
+msgid "Координатор (Арбитр)"
+msgstr "協調者（仲裁員）"
+
+msgid "Логи аудита"
+msgstr "審計日誌"
+
+msgid "Мейкер"
+msgstr "掛單方 (Maker)"
+
+msgid "Тейкер"
+msgstr "吃單方 (Taker)"
+
+msgid "Определяет изолированный канал диалога: с Мейкером или с Тейкером."
+msgstr "指定獨立溝通頻道：與掛單方或吃單方對話。"
+
+msgid "Основное API RoboSats"
+msgstr "RoboSats 核心 API"
+
+msgid "Параметры сделки"
+msgstr "交易參數"
+
+msgid "Пользователь"
+msgstr "用戶"
+
+msgid "Сделка"
+msgstr "交易訂單"
+
+msgid "Сообщение спора"
+msgstr "爭議訊息"
+
+msgid "Сообщения споров"
+msgstr "爭議訊息記錄"
+
+msgid "Участник сделки"
+msgstr "交易參與方"
+
+msgid "Финансовый контроль и аудит"
+msgstr "財務控制與審計"
+
+msgid "Чат сделок"
+msgstr "交易聊天室"
+
+msgid "🚨 ПУЛЬТ АРБИТРАЖА СПОРА (DISPUTE COCKPIT)"
+msgstr "🚨 爭議仲裁控制台 (DISPUTE COCKPIT)"
+
+msgid "Русский (Russian)"
+msgstr "Русский (俄語)"
+
+msgid "Español (Spanish)"
+msgstr "Español (西班牙語)"
+
+msgid "Deutsch (German)"
+msgstr "Deutsch (德語)"
+
+msgid "Kiswahili (Swahili)"
+msgstr "Kiswahili (斯瓦希里語)"
+
+msgid "简体中文 (Simplified Chinese)"
+msgstr "简体中文 (簡體中文)"
+
+msgid "繁體中文 / 粵語 (Traditional Chinese / Cantonese)"
+msgstr "繁體中文 / 粵語 (Traditional Chinese / Cantonese)"
