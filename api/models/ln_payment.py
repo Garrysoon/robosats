@@ -96,36 +96,37 @@ class LNPayment(models.Model):
 
     # payment use details
     type = models.PositiveSmallIntegerField(
-        choices=Types.choices, null=False, default=Types.HOLD
+        choices=Types.choices, null=False, default=Types.HOLD, verbose_name=_("Type")
     )
     concept = models.PositiveSmallIntegerField(
-        choices=Concepts.choices, null=False, default=Concepts.MAKEBOND
+        choices=Concepts.choices, null=False, default=Concepts.MAKEBOND, verbose_name=_("Concept")
     )
     status = models.PositiveSmallIntegerField(
-        choices=Status.choices, null=False, default=Status.INVGEN
+        choices=Status.choices, null=False, default=Status.INVGEN, verbose_name=_("Status")
     )
     failure_reason = models.PositiveSmallIntegerField(
-        choices=FailureReason.choices, null=True, default=None
+        choices=FailureReason.choices, null=True, default=None, verbose_name=_("Failure reason")
     )
 
     # payment info
     payment_hash = models.CharField(
-        max_length=100, unique=True, default=None, blank=True, primary_key=True
+        max_length=100, unique=True, default=None, blank=True, primary_key=True, verbose_name=_("Payment hash")
     )
     invoice = models.CharField(
-        max_length=1200, unique=True, null=True, default=None, blank=True
+        max_length=1200, unique=True, null=True, default=None, blank=True, verbose_name=_("Invoice")
     )  # Some invoices with lots of routing hints might be long
     preimage = EncryptedPreimageField(
-        max_length=255, unique=True, null=True, default=None, blank=True
+        max_length=255, unique=True, null=True, default=None, blank=True, verbose_name=_("Preimage")
     )
     description = models.CharField(
-        max_length=500, unique=False, null=True, default=None, blank=True
+        max_length=500, unique=False, null=True, default=None, blank=True, verbose_name=_("Description")
     )
     num_satoshis = models.PositiveBigIntegerField(
         validators=[
             MinValueValidator(100),
             MaxValueValidator(1.5 * settings.MAX_TRADE),
-        ]
+        ],
+        verbose_name=_("Num satoshis"),
     )
     # Routing budget in PPM
     routing_budget_ppm = models.PositiveBigIntegerField(
@@ -135,10 +136,11 @@ class LNPayment(models.Model):
             MinValueValidator(0),
             MaxValueValidator(100_000),
         ],
+        verbose_name=_("Routing budget ppm"),
     )
     # Routing budget in Sats. Only for reporting summaries.
     routing_budget_sats = models.DecimalField(
-        max_digits=10, decimal_places=3, default=0, null=False, blank=False
+        max_digits=10, decimal_places=3, default=0, null=False, blank=False, verbose_name=_("Routing budget sats")
     )
     # Fee in sats with mSats decimals fee_msat
     fee = models.DecimalField(

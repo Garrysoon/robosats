@@ -302,10 +302,10 @@ msgid "Type"
 msgstr "Aina"
 
 msgid "Maker"
-msgstr "Mtengenezaji (Maker)"
+msgstr "Muundaji (Maker)"
 
 msgid "Taker"
-msgstr "Mpokeaji (Taker)"
+msgstr "Mchukuzi (Taker)"
 
 msgid "Amt"
 msgstr "Kiasi"
@@ -320,7 +320,7 @@ msgid "TO satoshis"
 msgstr "Kwa satoshis"
 
 msgid "Is disputed"
-msgstr "Kwenye mzozo"
+msgstr "Kuna mgogoro"
 
 msgid "Order"
 msgstr "Agizo"
@@ -871,10 +871,10 @@ msgid "Keysend"
 msgstr "Keysend"
 
 msgid "Maker bond"
-msgstr "Dhamana ya muundaji"
+msgstr "Dhamana ya Maker"
 
 msgid "Taker bond"
-msgstr "Dhamana ya mchukuzi"
+msgstr "Dhamana ya Taker"
 
 msgid "Trade escrow"
 msgstr "Escrow ya biashara"
@@ -1031,3 +1031,196 @@ msgstr "Uamuzi"
 
 msgid "Обоснование"
 msgstr "Sababu"
+
+msgid "Reference"
+msgstr "Rejeleo (UUID)"
+
+msgid "Created at"
+msgstr "Imeundwa mnamo"
+
+msgid "Expires at"
+msgstr "Inaisha mnamo"
+
+msgid "Expiry reason"
+msgstr "Sababu ya kuisha muda"
+
+msgid "Amount"
+msgstr "Kiasi (fiat)"
+
+msgid "Has range"
+msgstr "Ina masafa"
+
+msgid "Min amount"
+msgstr "Kiasi cha chini"
+
+msgid "Max amount"
+msgstr "Kiasi cha juu"
+
+msgid "Payment method"
+msgstr "Njia ya malipo"
+
+msgid "Is explicit"
+msgstr "Satoshis kamili"
+
+msgid "Premium"
+msgstr "Ziada (%)"
+
+msgid "Satoshis"
+msgstr "Satoshis"
+
+msgid "Description"
+msgstr "Maelezo"
+
+msgid "Is fiat sent"
+msgstr "Fiat imetumwa"
+
+msgid "Maker statement"
+msgstr "Maelezo ya Maker"
+
+msgid "Taker statement"
+msgstr "Maelezo ya Taker"
+
+msgid "Payout"
+msgstr "Malipo (LN)"
+
+msgid "Payout tx"
+msgstr "Malipo (Onchain)"
+
+msgid "Proceeds"
+msgstr "Mapato ya mratibu (sats)"
+
+msgid "Logs"
+msgstr "Kumbukumbu za matukio"
+
+msgid "No logs were recorded"
+msgstr "Hakuna kumbukumbu zilizorekodiwa"
+
+msgid "Concept"
+msgstr "Dhana"
+
+msgid "Failure reason"
+msgstr "Sababu ya kushindwa"
+
+msgid "Payment hash"
+msgstr "Hash ya malipo"
+
+msgid "Invoice"
+msgstr "Ankara"
+
+msgid "Preimage"
+msgstr "Preimage"
+
+msgid "Num satoshis"
+msgstr "Kiasi (satoshis)"
+
+msgid "Routing budget ppm"
+msgstr "Bajeti ya njia (PPM)"
+
+msgid "Routing budget sats"
+msgstr "Bajeti ya njia (sats)"
+
+msgid "Select value"
+msgstr "Chagua thamani"
+
+msgid "Available shortcuts"
+msgstr "Njia za mkato zinazopatikana"
+
+msgid "Global shortcuts"
+msgstr "Njia za mkato za jumla"
+
+msgid "Open command tool"
+msgstr "Fungua zana ya amri"
+
+msgid "Open shortcuts list"
+msgstr "Fungua orodha ya njia za mkato"
+
+msgid "Toggle sidebar"
+msgstr "Geuza upau wa pembeni"
+
+msgid "Toggle dark/light mode"
+msgstr "Badili mwanga/giza"
+
+msgid "Changelist shortcuts"
+msgstr "Njia za mkato za orodha"
+
+msgid "Toggle filter"
+msgstr "Geuza kichujio"
+
+msgid "Create new record"
+msgstr "Unda rekodi mpya"
+
+msgid "Command tool shortcuts"
+msgstr "Njia za mkato za amri"
+
+msgid "Open selection"
+msgstr "Fungua chaguo"
+
+msgid "Open selection in new tab"
+msgstr "Fungua kwenye kichupo kipya"
+
+msgid "Navigate"
+msgstr "Sogeza"
+
+msgid "Select"
+msgstr "Chagua"
+
+msgid "PIN Active"
+msgstr "PIN iko tayari"
+
+msgid "Pending"
+msgstr "Inasubiri"
+
+msgid "Both Here"
+msgstr "Wote wamefika"
+
+msgid "БАНКОВСКИЙ ЧЕК ВЕРИФИЦИРОВАН"
+msgstr "RISITI YA BENKI IMETHIBITISHWA"
+
+msgid "Источник"
+msgstr "Chanzo"
+
+msgid "Банк"
+msgstr "Benki"
+
+msgid "Сумма"
+msgstr "Kiasi"
+
+msgid "Код"
+msgstr "Msimbo"
+
+msgid "не настроен (добавьте в Почтовые ящики IMAP)"
+msgstr "haijasanidiwa (ongeza kwenye Visanduku vya IMAP)"
+
+msgid "Обнаружен чек, но проверка не пройдена"
+msgstr "Risiti imepatikana, lakini uthibitishaji umeshindwa"
+
+msgid "Банковские чеки (DKIM / PDF)"
+msgstr "Risiti za benki (DKIM / PDF)"
+
+msgid "чек ещё не верифицирован"
+msgstr "risiti bado haijathibitishwa"
+
+msgid "Автоприём по email (IMAP)"
+msgstr "Upokeaji wa barua pepe kiotomatiki (IMAP)"
+
+msgid "попросите покупателя отправить квитанцию из приложения банка на"
+msgstr "muombe mnunuzi atume risiti kutoka programu ya benki kwenda"
+
+msgid "с кодом"
+msgstr "na msimbo"
+
+msgid "Ручная загрузка арбитром"
+msgstr "Upakiaji wa mikono na msuluhishi"
+
+msgid ""
+"если трейдер прислал файл .eml или .pdf в чат, загрузите его здесь для "
+"криптографической проверки"
+msgstr ""
+"ikiwa mfanyabiashara ametuma faili ya .eml au .pdf, ipakishe hapa kwa "
+"uthibitishaji"
+
+msgid "Загрузить и проверить чек (.eml / .pdf)"
+msgstr "Pakia na uthibitishe risiti (.eml / .pdf)"
+
+msgid "Выберите файл квитанции (.eml или .pdf) перед отправкой."
+msgstr "Chagua faili ya risiti (.eml au .pdf) kabla ya kutuma."

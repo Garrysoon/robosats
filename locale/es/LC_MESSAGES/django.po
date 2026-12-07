@@ -1042,3 +1042,196 @@ msgstr "Veredicto"
 
 msgid "Обоснование"
 msgstr "Justificación"
+
+msgid "Reference"
+msgstr "Referencia (UUID)"
+
+msgid "Created at"
+msgstr "Creado el"
+
+msgid "Expires at"
+msgstr "Expira el"
+
+msgid "Expiry reason"
+msgstr "Motivo de expiración"
+
+msgid "Amount"
+msgstr "Monto (fiat)"
+
+msgid "Has range"
+msgstr "Tiene rango"
+
+msgid "Min amount"
+msgstr "Monto mínimo"
+
+msgid "Max amount"
+msgstr "Monto máximo"
+
+msgid "Payment method"
+msgstr "Método de pago"
+
+msgid "Is explicit"
+msgstr "Satoshis explícitos"
+
+msgid "Premium"
+msgstr "Prima (%)"
+
+msgid "Satoshis"
+msgstr "Satoshis"
+
+msgid "Description"
+msgstr "Descripción"
+
+msgid "Is fiat sent"
+msgstr "Fiat enviado"
+
+msgid "Maker statement"
+msgstr "Declaración del creador"
+
+msgid "Taker statement"
+msgstr "Declaración del tomador"
+
+msgid "Payout"
+msgstr "Pago (LN)"
+
+msgid "Payout tx"
+msgstr "Pago (Onchain)"
+
+msgid "Proceeds"
+msgstr "Ingresos del coordinador (sats)"
+
+msgid "Logs"
+msgstr "Registro de eventos"
+
+msgid "No logs were recorded"
+msgstr "No se registraron eventos"
+
+msgid "Concept"
+msgstr "Concepto"
+
+msgid "Failure reason"
+msgstr "Motivo del fallo"
+
+msgid "Payment hash"
+msgstr "Hash de pago"
+
+msgid "Invoice"
+msgstr "Factura"
+
+msgid "Preimage"
+msgstr "Preimagen"
+
+msgid "Num satoshis"
+msgstr "Cantidad (satoshis)"
+
+msgid "Routing budget ppm"
+msgstr "Presupuesto de ruta (PPM)"
+
+msgid "Routing budget sats"
+msgstr "Presupuesto de ruta (sats)"
+
+msgid "Select value"
+msgstr "Seleccionar valor"
+
+msgid "Available shortcuts"
+msgstr "Atajos disponibles"
+
+msgid "Global shortcuts"
+msgstr "Atajos globales"
+
+msgid "Open command tool"
+msgstr "Abrir herramienta de comandos"
+
+msgid "Open shortcuts list"
+msgstr "Abrir lista de atajos"
+
+msgid "Toggle sidebar"
+msgstr "Alternar barra lateral"
+
+msgid "Toggle dark/light mode"
+msgstr "Alternar modo oscuro/claro"
+
+msgid "Changelist shortcuts"
+msgstr "Atajos de lista"
+
+msgid "Toggle filter"
+msgstr "Alternar filtro"
+
+msgid "Create new record"
+msgstr "Crear nuevo registro"
+
+msgid "Command tool shortcuts"
+msgstr "Atajos de comandos"
+
+msgid "Open selection"
+msgstr "Abrir selección"
+
+msgid "Open selection in new tab"
+msgstr "Abrir selección en nueva pestaña"
+
+msgid "Navigate"
+msgstr "Navegar"
+
+msgid "Select"
+msgstr "Seleccionar"
+
+msgid "PIN Active"
+msgstr "PIN activo"
+
+msgid "Pending"
+msgstr "Pendiente"
+
+msgid "Both Here"
+msgstr "Ambos aquí"
+
+msgid "БАНКОВСКИЙ ЧЕК ВЕРИФИЦИРОВАН"
+msgstr "RECIBO BANCARIO VERIFICADO"
+
+msgid "Источник"
+msgstr "Fuente"
+
+msgid "Банк"
+msgstr "Banco"
+
+msgid "Сумма"
+msgstr "Monto"
+
+msgid "Код"
+msgstr "Código"
+
+msgid "не настроен (добавьте в Почтовые ящики IMAP)"
+msgstr "no configurado (añada en Buzones IMAP)"
+
+msgid "Обнаружен чек, но проверка не пройдена"
+msgstr "Recibo detectado, pero falló la verificación"
+
+msgid "Банковские чеки (DKIM / PDF)"
+msgstr "Recibos bancarios (DKIM / PDF)"
+
+msgid "чек ещё не верифицирован"
+msgstr "recibo aún no verificado"
+
+msgid "Автоприём по email (IMAP)"
+msgstr "Recepción automática por email (IMAP)"
+
+msgid "попросите покупателя отправить квитанцию из приложения банка на"
+msgstr "pida al comprador enviar el recibo desde la app bancaria a"
+
+msgid "с кодом"
+msgstr "con el código"
+
+msgid "Ручная загрузка арбитром"
+msgstr "Carga manual por el árbitro"
+
+msgid ""
+"если трейдер прислал файл .eml или .pdf в чат, загрузите его здесь для "
+"криптографической проверки"
+msgstr ""
+"si el usuario envió un archivo .eml o .pdf al chat, súbalo aquí para "
+"verificación criptográfica"
+
+msgid "Загрузить и проверить чек (.eml / .pdf)"
+msgstr "Subir y verificar recibo (.eml / .pdf)"
+
+msgid "Выберите файл квитанции (.eml или .pdf) перед отправкой."
+msgstr "Seleccione un archivo de recibo (.eml o .pdf) antes de enviar."

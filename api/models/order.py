@@ -62,32 +62,32 @@ class Order(models.Model):
         NESINV = 4, _("Neither escrow locked or invoice submitted")
 
     # order info
-    reference = models.UUIDField(default=custom_uuid, editable=False)
+    reference = models.UUIDField(default=custom_uuid, editable=False, verbose_name=_("Reference"))
     status = models.PositiveSmallIntegerField(
-        choices=Status.choices, null=False, default=Status.WFB
+        choices=Status.choices, null=False, default=Status.WFB, verbose_name=_("Status")
     )
-    created_at = models.DateTimeField(default=timezone.now)
-    expires_at = models.DateTimeField()
+    created_at = models.DateTimeField(default=timezone.now, verbose_name=_("Created at"))
+    expires_at = models.DateTimeField(verbose_name=_("Expires at"))
     expiry_reason = models.PositiveSmallIntegerField(
-        choices=ExpiryReasons.choices, null=True, blank=True, default=None
+        choices=ExpiryReasons.choices, null=True, blank=True, default=None, verbose_name=_("Expiry reason")
     )
 
     # order details
-    type = models.PositiveSmallIntegerField(choices=Types.choices, null=False)
-    currency = models.ForeignKey("api.Currency", null=True, on_delete=models.SET_NULL)
-    amount = models.DecimalField(max_digits=18, decimal_places=8, null=True, blank=True)
-    has_range = models.BooleanField(default=False, null=False, blank=False)
+    type = models.PositiveSmallIntegerField(choices=Types.choices, null=False, verbose_name=_("Type"))
+    currency = models.ForeignKey("api.Currency", null=True, on_delete=models.SET_NULL, verbose_name=_("Currency"))
+    amount = models.DecimalField(max_digits=18, decimal_places=8, null=True, blank=True, verbose_name=_("Amount"))
+    has_range = models.BooleanField(default=False, null=False, blank=False, verbose_name=_("Has range"))
     min_amount = models.DecimalField(
-        max_digits=18, decimal_places=8, null=True, blank=True
+        max_digits=18, decimal_places=8, null=True, blank=True, verbose_name=_("Min amount")
     )
     max_amount = models.DecimalField(
-        max_digits=18, decimal_places=8, null=True, blank=True
+        max_digits=18, decimal_places=8, null=True, blank=True, verbose_name=_("Max amount")
     )
     payment_method = models.CharField(
-        max_length=70, null=False, default="not specified", blank=True
+        max_length=70, null=False, default="not specified", blank=True, verbose_name=_("Payment method")
     )
     # order pricing method. A explicit amount of sats, or a relative premium above/below market.
-    is_explicit = models.BooleanField(default=False, null=False)
+    is_explicit = models.BooleanField(default=False, null=False, verbose_name=_("Is explicit"))
     # marked to market
     premium = models.DecimalField(
         max_digits=5,
@@ -96,6 +96,7 @@ class Order(models.Model):
         null=True,
         validators=[MinValueValidator(Decimal(-100)), MaxValueValidator(Decimal(999))],
         blank=True,
+        verbose_name=_("Premium"),
     )
     # explicit
     satoshis = models.PositiveBigIntegerField(
@@ -105,6 +106,7 @@ class Order(models.Model):
             MaxValueValidator(settings.MAX_TRADE),
         ],
         blank=True,
+        verbose_name=_("Satoshis"),
     )
     # optionally makers can choose the public order duration length (seconds)
     public_duration = models.PositiveBigIntegerField(
@@ -181,6 +183,7 @@ class Order(models.Model):
         null=True,
         default=None,
         blank=True,
+        verbose_name=_("Description"),
     )
 
     # how many sats at creation and at last check (relevant for marked to market)
@@ -205,7 +208,7 @@ class Order(models.Model):
     )
     # order participants
     maker = models.ForeignKey(
-        User, related_name="maker", on_delete=models.SET_NULL, null=True, default=None
+        User, related_name="maker", on_delete=models.SET_NULL, null=True, default=None, verbose_name=_("Maker")
     )  # unique = True, a maker can only make one order
     taker = models.ForeignKey(
         User,
@@ -214,13 +217,14 @@ class Order(models.Model):
         null=True,
         default=None,
         blank=True,
+        verbose_name=_("Taker"),
     )  # unique = True, a taker can only take one order
 
     # When collaborative cancel is needed and one partner has cancelled.
     maker_asked_cancel = models.BooleanField(default=False, null=False)
     taker_asked_cancel = models.BooleanField(default=False, null=False)
 
-    is_fiat_sent = models.BooleanField(default=False, null=False)
+    is_fiat_sent = models.BooleanField(default=False, null=False, verbose_name=_("Is fiat sent"))
     reverted_fiat_sent = models.BooleanField(default=False, null=False)
 
     # F2F (Face-to-Face Cash) protection fields
@@ -246,12 +250,12 @@ class Order(models.Model):
     )
 
     # in dispute
-    is_disputed = models.BooleanField(default=False, null=False)
+    is_disputed = models.BooleanField(default=False, null=False, verbose_name=_("Is disputed"))
     maker_statement = models.TextField(
-        max_length=50_000, null=True, default=None, blank=True
+        max_length=50_000, null=True, default=None, blank=True, verbose_name=_("Maker statement")
     )
     taker_statement = models.TextField(
-        max_length=50_000, null=True, default=None, blank=True
+        max_length=50_000, null=True, default=None, blank=True, verbose_name=_("Taker statement")
     )
 
     # LNpayments
@@ -263,6 +267,7 @@ class Order(models.Model):
         null=True,
         default=None,
         blank=True,
+        verbose_name=_("Maker bond"),
     )
     taker_bond = models.OneToOneField(
         "api.LNPayment",
@@ -271,6 +276,7 @@ class Order(models.Model):
         null=True,
         default=None,
         blank=True,
+        verbose_name=_("Taker bond"),
     )
     trade_escrow = models.OneToOneField(
         "api.LNPayment",
@@ -279,6 +285,7 @@ class Order(models.Model):
         null=True,
         default=None,
         blank=True,
+        verbose_name=_("Trade escrow"),
     )
     # is buyer payout a LN invoice (false) or on chain address (true)
     is_swap = models.BooleanField(default=False, null=False)
@@ -290,6 +297,7 @@ class Order(models.Model):
         null=True,
         default=None,
         blank=True,
+        verbose_name=_("Payout"),
     )
     # buyer payment address
     payout_tx = models.OneToOneField(
@@ -299,6 +307,7 @@ class Order(models.Model):
         null=True,
         default=None,
         blank=True,
+        verbose_name=_("Payout tx"),
     )
 
     # coordinator proceeds (sats revenue for this order)
@@ -307,6 +316,7 @@ class Order(models.Model):
         null=True,
         validators=[MinValueValidator(0)],
         blank=True,
+        verbose_name=_("Proceeds"),
     )
 
     # ratings

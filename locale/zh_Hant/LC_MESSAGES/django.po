@@ -319,7 +319,7 @@ msgid "TO satoshis"
 msgstr "折合聰數"
 
 msgid "Is disputed"
-msgstr "處於爭議"
+msgstr "爭議中"
 
 msgid "Order"
 msgstr "訂單"
@@ -1014,3 +1014,194 @@ msgstr "裁決建議"
 
 msgid "Обоснование"
 msgstr "判斷依據"
+
+msgid "Reference"
+msgstr "參考編號 (UUID)"
+
+msgid "Created at"
+msgstr "建立時間"
+
+msgid "Expires at"
+msgstr "過期時間"
+
+msgid "Expiry reason"
+msgstr "過期原因"
+
+msgid "Amount"
+msgstr "法幣金額"
+
+msgid "Has range"
+msgstr "區間金額"
+
+msgid "Min amount"
+msgstr "最小金額"
+
+msgid "Max amount"
+msgstr "最大金額"
+
+msgid "Payment method"
+msgstr "支付方式"
+
+msgid "Is explicit"
+msgstr "固定聰數"
+
+msgid "Premium"
+msgstr "溢價 (%)"
+
+msgid "Satoshis"
+msgstr "聰 (Satoshis)"
+
+msgid "Description"
+msgstr "描述說明"
+
+msgid "Is fiat sent"
+msgstr "法幣已發送"
+
+msgid "Maker statement"
+msgstr "掛單方陳述"
+
+msgid "Taker statement"
+msgstr "吃單方陳述"
+
+msgid "Payout"
+msgstr "閃電網路放款"
+
+msgid "Payout tx"
+msgstr "鏈上放款交易"
+
+msgid "Proceeds"
+msgstr "協調者收益 (sats)"
+
+msgid "Logs"
+msgstr "事件日誌"
+
+msgid "No logs were recorded"
+msgstr "尚無日誌記錄"
+
+msgid "Concept"
+msgstr "款項類型"
+
+msgid "Failure reason"
+msgstr "失敗原因"
+
+msgid "Payment hash"
+msgstr "支付雜湊"
+
+msgid "Invoice"
+msgstr "發票"
+
+msgid "Preimage"
+msgstr "原像 (Preimage)"
+
+msgid "Num satoshis"
+msgstr "數量（聰）"
+
+msgid "Routing budget ppm"
+msgstr "路由預算 (PPM)"
+
+msgid "Routing budget sats"
+msgstr "路由預算 (sats)"
+
+msgid "Select value"
+msgstr "選擇數值"
+
+msgid "Available shortcuts"
+msgstr "可用快速鍵"
+
+msgid "Global shortcuts"
+msgstr "全域快速鍵"
+
+msgid "Open command tool"
+msgstr "開啟命令工具"
+
+msgid "Open shortcuts list"
+msgstr "開啟快速鍵清單"
+
+msgid "Toggle sidebar"
+msgstr "切換側邊欄"
+
+msgid "Toggle dark/light mode"
+msgstr "切換深色 / 淺色模式"
+
+msgid "Changelist shortcuts"
+msgstr "列表快速鍵"
+
+msgid "Toggle filter"
+msgstr "切換篩選器"
+
+msgid "Create new record"
+msgstr "建立新記錄"
+
+msgid "Command tool shortcuts"
+msgstr "命令工具快速鍵"
+
+msgid "Open selection"
+msgstr "開啟所選項目"
+
+msgid "Open selection in new tab"
+msgstr "在新分頁開啟"
+
+msgid "Navigate"
+msgstr "導覽"
+
+msgid "Select"
+msgstr "選擇"
+
+msgid "PIN Active"
+msgstr "PIN 已啟用"
+
+msgid "Pending"
+msgstr "等待中"
+
+msgid "Both Here"
+msgstr "雙方已到達"
+
+msgid "БАНКОВСКИЙ ЧЕК ВЕРИФИЦИРОВАН"
+msgstr "銀行憑證已驗證"
+
+msgid "Источник"
+msgstr "來源"
+
+msgid "Банк"
+msgstr "銀行"
+
+msgid "Сумма"
+msgstr "金額"
+
+msgid "Код"
+msgstr "參考碼"
+
+msgid "не настроен (добавьте в Почтовые ящики IMAP)"
+msgstr "尚未設定（請於 IMAP 信箱新增）"
+
+msgid "Обнаружен чек, но проверка не пройдена"
+msgstr "已偵測到憑證，但驗證未通過"
+
+msgid "Банковские чеки (DKIM / PDF)"
+msgstr "銀行憑證 (DKIM / PDF)"
+
+msgid "чек ещё не верифицирован"
+msgstr "憑證尚未驗證"
+
+msgid "Автоприём по email (IMAP)"
+msgstr "電子郵件自動接收 (IMAP)"
+
+msgid "попросите покупателя отправить квитанцию из приложения банка на"
+msgstr "請買方從銀行 App 將收據寄送至"
+
+msgid "с кодом"
+msgstr "並附註代碼"
+
+msgid "Ручная загрузка арбитром"
+msgstr "仲裁員手動上傳"
+
+msgid ""
+"если трейдер прислал файл .eml или .pdf в чат, загрузите его здесь для "
+"криптографической проверки"
+msgstr "若交易者於聊天室傳送 .eml 或 .pdf 檔案，請於此處上傳進行密碼學驗證"
+
+msgid "Загрузить и проверить чек (.eml / .pdf)"
+msgstr "上傳並驗證憑證 (.eml / .pdf)"
+
+msgid "Выберите файл квитанции (.eml или .pdf) перед отправкой."
+msgstr "送出前請先選擇憑證檔案（.eml 或 .pdf）。"

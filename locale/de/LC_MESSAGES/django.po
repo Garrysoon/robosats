@@ -1041,3 +1041,197 @@ msgstr "Urteil"
 
 msgid "Обоснование"
 msgstr "Begründung"
+
+msgid "Reference"
+msgstr "Referenz (UUID)"
+
+msgid "Created at"
+msgstr "Erstellt am"
+
+msgid "Expires at"
+msgstr "Läuft ab am"
+
+msgid "Expiry reason"
+msgstr "Ablaufgrund"
+
+msgid "Amount"
+msgstr "Betrag (Fiat)"
+
+msgid "Has range"
+msgstr "Hat Bereich"
+
+msgid "Min amount"
+msgstr "Mindestbetrag"
+
+msgid "Max amount"
+msgstr "Höchstbetrag"
+
+msgid "Payment method"
+msgstr "Zahlungsmethode"
+
+msgid "Is explicit"
+msgstr "Explizite Satoshis"
+
+msgid "Premium"
+msgstr "Aufschlag (%)"
+
+msgid "Satoshis"
+msgstr "Satoshis"
+
+msgid "Description"
+msgstr "Beschreibung"
+
+msgid "Is fiat sent"
+msgstr "Fiat gesendet"
+
+msgid "Maker statement"
+msgstr "Stellungnahme des Makers"
+
+msgid "Taker statement"
+msgstr "Stellungnahme des Takers"
+
+msgid "Payout"
+msgstr "Auszahlung (LN)"
+
+msgid "Payout tx"
+msgstr "Auszahlung (Onchain)"
+
+msgid "Proceeds"
+msgstr "Koordinator-Einnahmen (sats)"
+
+msgid "Logs"
+msgstr "Ereignisprotokolle"
+
+msgid "No logs were recorded"
+msgstr "Keine Protokolle aufgezeichnet"
+
+msgid "Concept"
+msgstr "Konzept"
+
+msgid "Failure reason"
+msgstr "Fehlergrund"
+
+msgid "Payment hash"
+msgstr "Zahlungs-Hash"
+
+msgid "Invoice"
+msgstr "Rechnung"
+
+msgid "Preimage"
+msgstr "Preimage"
+
+msgid "Num satoshis"
+msgstr "Betrag (Satoshis)"
+
+msgid "Routing budget ppm"
+msgstr "Routing-Budget (PPM)"
+
+msgid "Routing budget sats"
+msgstr "Routing-Budget (sats)"
+
+msgid "Select value"
+msgstr "Wert auswählen"
+
+msgid "Available shortcuts"
+msgstr "Verfügbare Tastenkürzel"
+
+msgid "Global shortcuts"
+msgstr "Globale Kürzel"
+
+msgid "Open command tool"
+msgstr "Befehlswerkzeug öffnen"
+
+msgid "Open shortcuts list"
+msgstr "Tastenkürzelliste öffnen"
+
+msgid "Toggle sidebar"
+msgstr "Seitenleiste umschalten"
+
+msgid "Toggle dark/light mode"
+msgstr "Dunkel-/Hellmodus umschalten"
+
+msgid "Changelist shortcuts"
+msgstr "Listen-Kürzel"
+
+msgid "Toggle filter"
+msgstr "Filter umschalten"
+
+msgid "Create new record"
+msgstr "Neuen Datensatz erstellen"
+
+msgid "Command tool shortcuts"
+msgstr "Befehlswerkzeug-Kürzel"
+
+msgid "Open selection"
+msgstr "Auswahl öffnen"
+
+msgid "Open selection in new tab"
+msgstr "Auswahl in neuem Tab öffnen"
+
+msgid "Navigate"
+msgstr "Navigieren"
+
+msgid "Select"
+msgstr "Auswählen"
+
+msgid "PIN Active"
+msgstr "PIN aktiv"
+
+msgid "Pending"
+msgstr "Ausstehend"
+
+msgid "Both Here"
+msgstr "Beide vor Ort"
+
+msgid "БАНКОВСКИЙ ЧЕК ВЕРИФИЦИРОВАН"
+msgstr "BANKBELEG VERIFIZIERT"
+
+msgid "Источник"
+msgstr "Quelle"
+
+msgid "Банк"
+msgstr "Bank"
+
+msgid "Сумма"
+msgstr "Betrag"
+
+msgid "Код"
+msgstr "Code"
+
+msgid "не настроен (добавьте в Почтовые ящики IMAP)"
+msgstr "nicht konfiguriert (unter IMAP-Postfächer hinzufügen)"
+
+msgid "Обнаружен чек, но проверка не пройдена"
+msgstr "Beleg erkannt, aber Prüfung fehlgeschlagen"
+
+msgid "Банковские чеки (DKIM / PDF)"
+msgstr "Bankbelege (DKIM / PDF)"
+
+msgid "чек ещё не верифицирован"
+msgstr "Beleg noch nicht verifiziert"
+
+msgid "Автоприём по email (IMAP)"
+msgstr "Automatischer E-Mail-Empfang (IMAP)"
+
+msgid "попросите покупателя отправить квитанцию из приложения банка на"
+msgstr "bitten Sie den Käufer, den Beleg aus der Banking-App zu senden an"
+
+msgid "с кодом"
+msgstr "mit Code"
+
+msgid "Ручная загрузка арбитром"
+msgstr "Manueller Upload durch Schlichter"
+
+msgid ""
+"если трейдер прислал файл .eml или .pdf в чат, загрузите его здесь для "
+"криптографической проверки"
+msgstr ""
+"wenn ein Händler eine .eml- oder .pdf-Datei gesendet hat, hier zur "
+"kryptografischen Prüfung hochladen"
+
+msgid "Загрузить и проверить чек (.eml / .pdf)"
+msgstr "Beleg hochladen & prüfen (.eml / .pdf)"
+
+msgid "Выберите файл квитанции (.eml или .pdf) перед отправкой."
+msgstr ""
+"Bitte wählen Sie vor dem Absenden eine Belegdatei (.eml oder .pdf) aus."

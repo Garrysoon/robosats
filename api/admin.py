@@ -454,11 +454,22 @@ class OrderAdmin(AdminChangeLinksMixin, ModelAdmin):
         except Exception:
             rec_html = ""
 
-        # 2. Bank DKIM Receipt Card
+        # 2. Bank DKIM Receipt Card & Upload Controls
         receipt_html = ""
+        failed_receipt_msg = ""
         try:
             from api.dkim_verifier import validate_receipt_for_order
-            for st in [obj.taker_statement, obj.maker_statement]:
+            from api.models.email_inbox import EmailInboxConfig
+
+            candidate_sources = [
+                ("Тейкер", obj.taker_statement),
+                ("Мейкер", obj.maker_statement),
+            ]
+            for dm in obj.dispute_messages.order_by("-created_at"):
+                if dm.text:
+                    candidate_sources.append((dm.get_party_display(), dm.text))
+
+            for src_label, st in candidate_sources:
                 if st and ("DKIM-Signature:" in st or "From:" in st or "%PDF" in st):
                     raw_b = st.encode("utf-8") if isinstance(st, str) else st
                     valid, msg, receipt = validate_receipt_for_order(obj, raw_b)
@@ -466,20 +477,49 @@ class OrderAdmin(AdminChangeLinksMixin, ModelAdmin):
                         pdf_txt = " +PDF Вложение" if receipt.get("pdf_attachments_count", 0) > 0 or receipt.get("is_standalone_pdf") else ""
                         receipt_html = f"""
                         <div style="background: #064e3b; color: #ecfdf5; padding: 14px 18px; border-radius: 8px; margin-bottom: 14px; border-left: 4px solid #10b981;">
-                            <div style="font-weight: 700; font-size: 14px; margin-bottom: 4px; color: #34d399;">✓ БАНКОВСКИЙ ЧЕК ВЕРИФИЦИРОВАН (DKIM PASS{pdf_txt})</div>
+                            <div style="font-weight: 700; font-size: 14px; margin-bottom: 4px; color: #34d399;">✓ {_("БАНКОВСКИЙ ЧЕК ВЕРИФИЦИРОВАН")} (DKIM PASS{pdf_txt})</div>
                             <div style="font-size: 13px; line-height: 1.5;">
-                                Банк: <b>{receipt.get('bank')}</b> ({receipt.get('domain')}) | Сумма: <b>{receipt.get('amount')} {receipt.get('currency')}</b> | Код: <b>{receipt.get('reference')}</b>
+                                {_("Источник")}: <b>{escape(src_label)}</b> | {_("Банк")}: <b>{escape(str(receipt.get('bank')))}</b> ({escape(str(receipt.get('domain')))}) | {_("Сумма")}: <b>{escape(str(receipt.get('amount')))} {escape(str(receipt.get('currency')))}</b> | {_("Код")}: <b>{escape(str(receipt.get('reference')))}</b>
                             </div>
                         </div>
                         """
                         break
+                    else:
+                        failed_receipt_msg = f"{src_label}: {msg}"
         except Exception:
             pass
 
         if not receipt_html:
-            receipt_html = """
-            <div style="background: #1e293b; color: #94a3b8; padding: 12px 16px; border-radius: 8px; margin-bottom: 14px; font-size: 13px; border: 1px dashed #475569;">
-                📄 Банковский чек DKIM/PDF еще не загружен сторонами спора.
+            inbox_emails = []
+            try:
+                from api.email_ingestion import EmailIngestionService
+                for cfg in EmailIngestionService.get_active_configs():
+                    addr = cfg.public_receipt_email or cfg.username
+                    if addr:
+                        inbox_emails.append(addr)
+            except Exception:
+                pass
+            inbox_info = ", ".join(inbox_emails) if inbox_emails else _("не настроен (добавьте в Почтовые ящики IMAP)")
+            upload_url = reverse("admin:order_upload_dispute_receipt", args=[obj.id])
+            fail_banner = (
+                f'<div style="color:#fbbf24;font-size:12px;margin-bottom:8px;">⚠️ <b>{_("Обнаружен чек, но проверка не пройдена")}:</b> {escape(failed_receipt_msg)}</div>'
+                if failed_receipt_msg
+                else ""
+            )
+            receipt_html = f"""
+            <div style="background: #1e293b; color: #cbd5e1; padding: 14px 16px; border-radius: 8px; margin-bottom: 14px; font-size: 13px; border: 1px dashed #475569;">
+                <div style="font-weight: 700; color: #f8fafc; margin-bottom: 6px;">📄 {_("Банковские чеки (DKIM / PDF)")} — {_("чек ещё не верифицирован")}</div>
+                {fail_banner}
+                <div style="font-size: 12px; color: #94a3b8; line-height: 1.5; margin-bottom: 10px;">
+                    • <b>{_("Автоприём по email (IMAP)")}:</b> {_("попросите покупателя отправить квитанцию из приложения банка на")} <code style="background:#0f172a;padding:2px 6px;border-radius:4px;color:#38bdf8;">{escape(inbox_info)}</code> {_("с кодом")} <code style="background:#0f172a;padding:2px 6px;border-radius:4px;color:#38bdf8;">ROBO-{obj.id}</code>.<br>
+                    • <b>{_("Ручная загрузка арбитром")}:</b> {_("если трейдер прислал файл .eml или .pdf в чат, загрузите его здесь для криптографической проверки")}:
+                </div>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+                    <input type="file" name="receipt_file" accept=".eml,.pdf,.txt" style="font-size: 12px; color: #cbd5e1; background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: 5px 8px;" />
+                    <button type="submit" formaction="{upload_url}" formmethod="POST" formenctype="multipart/form-data" style="background: #0284c7; color: #ffffff; font-weight: 600; font-size: 12px; padding: 7px 14px; border-radius: 6px; border: none; cursor: pointer;">
+                        📤 {_("Загрузить и проверить чек (.eml / .pdf)")}
+                    </button>
+                </div>
             </div>
             """
 
@@ -602,6 +642,7 @@ class OrderAdmin(AdminChangeLinksMixin, ModelAdmin):
         """
         return mark_safe(cockpit_box)
 
+    @admin.display(description=_("Logs"))
     def _logs(self, obj):
         return mark_safe(render_order_logs(obj.logs))
 
@@ -655,8 +696,8 @@ class OrderAdmin(AdminChangeLinksMixin, ModelAdmin):
         if not obj.check_is_f2f():
             lbl = _("No")
             return mark_safe(f"<span style='color:#9ca3af;'>{lbl}</span>")
-        pin_state = "PIN Active" if obj.f2f_release_secret_hash else "Pending"
-        both = " | Both Here" if (obj.f2f_arrived_maker and obj.f2f_arrived_taker) else ""
+        pin_state = _("PIN Active") if obj.f2f_release_secret_hash else _("Pending")
+        both = f" | {_('Both Here')}" if (obj.f2f_arrived_maker and obj.f2f_arrived_taker) else ""
         return mark_safe(
             f"<span style='padding:2px 8px; border-radius:10px; background:#f59e0b20; "
             f"color:#d97706; font-weight:600;'>🤝 F2F ({pin_state}{both})</span>"
@@ -671,6 +712,11 @@ class OrderAdmin(AdminChangeLinksMixin, ModelAdmin):
                 "<path:object_id>/send_dispute_message/",
                 self.admin_site.admin_view(self.send_dispute_message_view),
                 name="order_send_dispute_message",
+            ),
+            path(
+                "<path:object_id>/upload_dispute_receipt/",
+                self.admin_site.admin_view(self.upload_dispute_receipt_view),
+                name="order_upload_dispute_receipt",
             ),
         ]
         return custom_urls + urls
@@ -710,6 +756,61 @@ class OrderAdmin(AdminChangeLinksMixin, ModelAdmin):
         except Exception:
             pass
         self.message_user(request, f"✓ Запрос успешно отправлен {party_title}!", messages.SUCCESS)
+        return redirect(f"/coordinator/api/order/{object_id}/change/")
+
+    def upload_dispute_receipt_view(self, request, object_id):
+        from django.http import HttpResponseForbidden
+        from django.shortcuts import get_object_or_404, redirect
+        from api.dkim_verifier import validate_receipt_for_order
+        from api.logics import Logics
+
+        if request.method != "POST":
+            return redirect(f"/coordinator/api/order/{object_id}/change/")
+        if not (request.user.is_authenticated and request.user.is_staff):
+            return HttpResponseForbidden("Access denied")
+
+        order = get_object_or_404(Order, pk=object_id)
+        uploaded = request.FILES.get("receipt_file")
+        if not uploaded:
+            self.message_user(request, _("Выберите файл квитанции (.eml или .pdf) перед отправкой."), messages.WARNING)
+            return redirect(f"/coordinator/api/order/{object_id}/change/")
+
+        raw_bytes = uploaded.read()
+        valid, msg, receipt = validate_receipt_for_order(order, raw_bytes)
+
+        # Store raw text for .eml or marker + metadata for PDF in buyer's statement
+        maker_is_buyer = Logics.is_buyer(order, order.maker) if order.maker else True
+        if raw_bytes.lstrip().startswith(b"%PDF"):
+            stored_text = (
+                f"%PDF-RECEIPT ({uploaded.name}) | bank={receipt.get('bank')} | "
+                f"amount={receipt.get('amount')} | ref={receipt.get('reference')}\n"
+                + raw_bytes[:20000].decode("latin-1", errors="replace")
+            )
+        else:
+            stored_text = raw_bytes.decode("utf-8", errors="replace")
+
+        if maker_is_buyer:
+            order.maker_statement = stored_text
+            order.save(update_fields=["maker_statement"])
+        else:
+            order.taker_statement = stored_text
+            order.save(update_fields=["taker_statement"])
+
+        if valid:
+            order.log(f"Арбитр загрузил и верифицировал чек ({uploaded.name}): {receipt.get('domain')} / {receipt.get('amount')}")
+            self.message_user(
+                request,
+                f"✓ Чек «{uploaded.name}» успешно верифицирован ({receipt.get('bank')}, {receipt.get('amount')} {receipt.get('currency')})!",
+                messages.SUCCESS,
+            )
+        else:
+            order.log(f"Арбитр загрузил чек ({uploaded.name}), проверка не пройдена: {msg}")
+            self.message_user(
+                request,
+                f"⚠️ Чек «{uploaded.name}» загружен, но не прошёл проверку: {msg}",
+                messages.WARNING,
+            )
+
         return redirect(f"/coordinator/api/order/{object_id}/change/")
 
     actions = [

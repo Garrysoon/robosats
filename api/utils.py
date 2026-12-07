@@ -847,7 +847,8 @@ def render_order_logs(raw):
         entries = []
 
     if not entries:
-        return "<b>No logs were recorded</b>"
+        from django.utils.translation import gettext as _g
+        return f"<b>{_g('No logs were recorded')}</b>"
 
     objects = ["LNPayment", "Robot", "Order", "OnchainPayment", "MarketTick"]
     rows = []
