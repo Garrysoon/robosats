@@ -324,7 +324,7 @@ msgid "Is disputed"
 msgstr "Im Streitfall"
 
 msgid "Order"
-msgstr "Auftrag"
+msgstr "Order"
 
 msgid "Orders"
 msgstr "Aufträge"
@@ -504,7 +504,7 @@ msgid "Waiting for taker bond"
 msgstr "Warten auf Taker-Kaution"
 
 msgid "Cancelled"
-msgstr "Abgebrochen"
+msgstr "Storniert"
 
 msgid "Expired"
 msgstr "Abgelaufen"
@@ -790,3 +790,187 @@ msgstr "简体中文 (Vereinfachtes Chinesisch)"
 
 msgid "繁體中文 / 粵語 (Traditional Chinese / Cantonese)"
 msgstr "繁體中文 / 粵語 (Traditionelles Chinesisch)"
+
+msgid ""
+"Are you sure you want to delete the %(object_name)s \"%(escaped_object)s\"? "
+"All of the following related items will be deleted:"
+msgstr ""
+"Sind Sie sicher, dass Sie %(object_name)s „%(escaped_object)s“ löschen "
+"möchten? Alle folgenden verknüpften Objekte werden ebenfalls gelöscht:"
+
+msgid ""
+"Deleting the %(object_name)s '%(escaped_object)s' would result in deleting "
+"related objects, but your account doesn't have permission to delete the "
+"following types of objects:"
+msgstr ""
+"Das Löschen von %(object_name)s ‚%(escaped_object)s‘ würde verknüpfte "
+"Objekte löschen, aber Ihr Konto hat keine Berechtigung zum Löschen folgender"
+" Objekttypen:"
+
+msgid ""
+"Deleting the %(object_name)s '%(escaped_object)s' would require deleting the"
+" following protected related objects:"
+msgstr ""
+"Das Löschen von %(object_name)s ‚%(escaped_object)s‘ erfordert das Löschen "
+"der folgenden geschützten verknüpften Objekte:"
+
+msgid ""
+"Are you sure you want to delete the selected %(objects_name)s? All of the "
+"following objects and their related items will be deleted:"
+msgstr ""
+"Sind Sie sicher, dass Sie die ausgewählten %(objects_name)s löschen möchten?"
+" Alle folgenden Objekte und verknüpften Elemente werden gelöscht:"
+
+msgid ""
+"Deleting the selected %(objects_name)s would result in deleting related "
+"objects, but your account doesn't have permission to delete the following "
+"types of objects:"
+msgstr ""
+"Das Löschen der ausgewählten %(objects_name)s würde verknüpfte Objekte "
+"löschen, aber Ihr Konto hat keine Berechtigung zum Löschen folgender "
+"Objekttypen:"
+
+msgid ""
+"Deleting the selected %(objects_name)s would require deleting the following "
+"protected related objects:"
+msgstr ""
+"Das Löschen der ausgewählten %(objects_name)s erfordert das Löschen der "
+"folgenden geschützten verknüpften Objekte:"
+
+msgid "BUY"
+msgstr "KAUF"
+
+msgid "SELL"
+msgstr "VERKAUF"
+
+msgid "for"
+msgstr "für"
+
+msgid "Taproot Escrow"
+msgstr "Taproot-Escrow"
+
+msgid "Expired not taken"
+msgstr "Abgelaufen (nicht angenommen)"
+
+msgid "Maker bond not locked"
+msgstr "Maker-Kaution nicht gesperrt"
+
+msgid "Escrow not locked"
+msgstr "Escrow nicht gesperrt"
+
+msgid "Invoice not submitted"
+msgstr "Rechnung nicht eingereicht"
+
+msgid "Neither escrow locked or invoice submitted"
+msgstr "Weder Escrow gesperrt noch Rechnung eingereicht"
+
+msgid "Regular invoice"
+msgstr "Reguläre Rechnung"
+
+msgid "hold invoice"
+msgstr "Hold-Rechnung"
+
+msgid "Keysend"
+msgstr "Keysend"
+
+msgid "Maker bond"
+msgstr "Maker-Kaution"
+
+msgid "Taker bond"
+msgstr "Taker-Kaution"
+
+msgid "Trade escrow"
+msgstr "Handels-Escrow"
+
+msgid "Payment to buyer"
+msgstr "Auszahlung an Käufer"
+
+msgid "Withdraw rewards"
+msgstr "Prämien auszahlen"
+
+msgid "Devfund donation"
+msgstr "Devfund-Spende"
+
+msgid "Community donation"
+msgstr "Community-Spende"
+
+msgid "Generated"
+msgstr "Erstellt"
+
+msgid "Locked"
+msgstr "Gesperrt"
+
+msgid "Settled"
+msgstr "Abgerechnet"
+
+msgid "Returned"
+msgstr "Zurückgegeben"
+
+msgid "Valid"
+msgstr "Gültig"
+
+msgid "In flight"
+msgstr "Unterwegs"
+
+msgid "Succeeded"
+msgstr "Erfolgreich"
+
+msgid "Routing failed"
+msgstr "Routing fehlgeschlagen"
+
+msgid "In mempool"
+msgstr "Im Mempool"
+
+msgid "Confirmed"
+msgstr "Bestätigt"
+
+msgid "Queued"
+msgstr "In Warteschlange"
+
+msgid "Payment isn't failed (yet)"
+msgstr "Zahlung ist (noch) nicht fehlgeschlagen"
+
+msgid "There are more routes to try, but the payment timeout was exceeded."
+msgstr ""
+"Es gibt weitere Routen, aber das Zahlungs-Timeout wurde überschritten."
+
+msgid ""
+"All possible routes were tried and failed permanently. Or there were no "
+"routes to the destination at all."
+msgstr ""
+"Alle möglichen Routen sind fehlgeschlagen oder es gibt keine Route zum Ziel."
+
+msgid "A non-recoverable error has occurred."
+msgstr "Ein nicht behebbarer Fehler ist aufgetreten."
+
+msgid ""
+"Payment details are incorrect (unknown hash, invalid amount or invalid final"
+" CLTV delta)."
+msgstr "Zahlungsdetails fehlerhaft (unbekannter Hash, Betrag oder CLTV)."
+
+msgid "Insufficient unlocked balance in RoboSats' node."
+msgstr "Unzureichendes entsperrtes Guthaben auf dem RoboSats-Knoten."
+
+msgid "Notification"
+msgstr "Benachrichtigung"
+
+msgid "Notifications"
+msgstr "Benachrichtigungen"
+
+msgid "Take Order"
+msgstr "Angenommene Order"
+
+msgid "Take Orders"
+msgstr "Angenommene Orders"
+
+msgid "Pay Buyer (DKIM)"
+msgstr "An Käufer auszahlen (DKIM)"
+
+msgid "Wins"
+msgstr "Gewinnt"
+
+msgid "Return"
+msgstr "Rückerstattung"
+
+msgid "Manual Review"
+msgstr "Manuelle Prüfung"

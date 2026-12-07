@@ -30,8 +30,8 @@ else:
 
 class Order(models.Model):
     class Types(models.IntegerChoices):
-        BUY = 0, "BUY"
-        SELL = 1, "SELL"
+        BUY = 0, _("BUY")
+        SELL = 1, _("SELL")
 
     class Status(models.IntegerChoices):
         WFB = 0, _("Waiting for maker bond")
@@ -55,11 +55,11 @@ class Order(models.Model):
         TLD = 18, _("Taker lost dispute")
 
     class ExpiryReasons(models.IntegerChoices):
-        NTAKEN = 0, "Expired not taken"
-        NMBOND = 1, "Maker bond not locked"
-        NESCRO = 2, "Escrow not locked"
-        NINVOI = 3, "Invoice not submitted"
-        NESINV = 4, "Neither escrow locked or invoice submitted"
+        NTAKEN = 0, _("Expired not taken")
+        NMBOND = 1, _("Maker bond not locked")
+        NESCRO = 2, _("Escrow not locked")
+        NINVOI = 3, _("Invoice not submitted")
+        NESINV = 4, _("Neither escrow locked or invoice submitted")
 
     # order info
     reference = models.UUIDField(default=custom_uuid, editable=False)
@@ -332,7 +332,7 @@ class Order(models.Model):
             amt = str(float(self.min_amount)) + "-" + str(float(self.max_amount))
         else:
             amt = float(self.amount)
-        return f"Order {self.id}: {self.Types(self.type).label} BTC for {amt} {self.currency}"
+        return f"{_('Order')} {self.id}: {self.Types(self.type).label} BTC {_('for')} {amt} {self.currency}"
 
     def t_to_expire(self, status):
         t_to_expire = {

@@ -64,4 +64,4 @@ class TaprootEscrowContract(models.Model):
         ordering = ["-created_at"]
 
     def __str__(self):
-        return f"Taproot Escrow for Order #{self.order_id} - {self.get_status_display()} ({self.address})"
+        return f"{_('Taproot Escrow')} #{self.order_id} - {self.get_status_display()} ({self.address})"

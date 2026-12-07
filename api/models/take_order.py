@@ -2,6 +2,7 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.contrib.auth.models import User
 from django.db import models
 from django.conf import settings
+from django.utils.translation import gettext_lazy as _
 
 
 class TakeOrder(models.Model):
@@ -39,6 +40,10 @@ class TakeOrder(models.Model):
     )
     # timestamp of last_satoshis
     last_satoshis_time = models.DateTimeField(null=True, default=None, blank=True)
+
+    class Meta:
+        verbose_name = _("Take Order")
+        verbose_name_plural = _("Take Orders")
 
     def __str__(self):
         return f"Order {self.order.id} taken by Robot({self.taker.robot.id},{self.taker.username}) for {self.amount} fiat units"

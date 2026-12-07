@@ -12,15 +12,15 @@ from control.models import BalanceLog
 
 class OnchainPayment(models.Model):
     class Concepts(models.IntegerChoices):
-        PAYBUYER = 3, "Payment to buyer"
+        PAYBUYER = 3, _("Payment to buyer")
 
     class Status(models.IntegerChoices):
-        CREAT = 0, "Created"  # User was given platform fees and suggested mining fees
-        VALID = 1, "Valid"  # Valid onchain address and fee submitted
-        MEMPO = 2, "In mempool"  # Tx is sent to mempool
-        CONFI = 3, "Confirmed"  # Tx is confirmed +2 blocks
-        CANCE = 4, "Cancelled"  # Cancelled tx
-        QUEUE = 5, "Queued"  # Payment is queued to be sent out
+        CREAT = 0, _("Created")  # User was given platform fees and suggested mining fees
+        VALID = 1, _("Valid")  # Valid onchain address and fee submitted
+        MEMPO = 2, _("In mempool")  # Tx is sent to mempool
+        CONFI = 3, _("Confirmed")  # Tx is confirmed +2 blocks
+        CANCE = 4, _("Cancelled")  # Cancelled tx
+        QUEUE = 5, _("Queued")  # Payment is queued to be sent out
 
     def get_balance():
         balance = BalanceLog.objects.create()

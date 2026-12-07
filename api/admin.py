@@ -623,21 +623,26 @@ class OrderAdmin(AdminChangeLinksMixin, ModelAdmin):
             rec = DisputeRecommendationEngine.analyze_order(obj)
             conf_pct = int(rec.confidence * 100)
             if rec.action == "successful_trade":
-                return mark_safe(f"<span style='color:#10b981;font-weight:bold;' title='{rec.reason}'>🤖 {conf_pct}% Pay Buyer (DKIM)</span>")
+                lbl = _("Pay Buyer (DKIM)")
+                return mark_safe(f"<span style='color:#10b981;font-weight:bold;' title='{rec.reason}'>🤖 {conf_pct}% {lbl}</span>")
             elif rec.action in ["maker_wins", "taker_wins"]:
-                role = "Maker" if rec.action == "maker_wins" else "Taker"
-                return mark_safe(f"<span style='color:#3b82f6;font-weight:bold;' title='{rec.reason}'>⏱️ {conf_pct}% {role} Wins</span>")
+                role = _("Maker") if rec.action == "maker_wins" else _("Taker")
+                lbl = _("Wins")
+                return mark_safe(f"<span style='color:#3b82f6;font-weight:bold;' title='{rec.reason}'>⏱️ {conf_pct}% {role} {lbl}</span>")
             elif rec.action == "return_everything":
-                return mark_safe(f"<span style='color:#8b5cf6;font-weight:bold;' title='{rec.reason}'>↩️ {conf_pct}% Return</span>")
+                lbl = _("Return")
+                return mark_safe(f"<span style='color:#8b5cf6;font-weight:bold;' title='{rec.reason}'>↩️ {conf_pct}% {lbl}</span>")
             else:
-                return mark_safe("<span style='color:#9ca3af;'>👤 Manual Review</span>")
+                lbl = _("Manual Review")
+                return mark_safe(f"<span style='color:#9ca3af;'>👤 {lbl}</span>")
         except Exception:
             return mark_safe("<span style='color:#9ca3af;'>-</span>")
 
     @admin.display(description=_("F2F Cash"))
     def f2f_badge(self, obj):
         if not obj.check_is_f2f():
-            return mark_safe("<span style='color:#9ca3af;'>No</span>")
+            lbl = _("No")
+            return mark_safe(f"<span style='color:#9ca3af;'>{lbl}</span>")
         pin_state = "PIN Active" if obj.f2f_release_secret_hash else "Pending"
         both = " | Both Here" if (obj.f2f_arrived_maker and obj.f2f_arrived_taker) else ""
         return mark_safe(

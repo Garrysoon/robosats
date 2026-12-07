@@ -506,7 +506,7 @@ msgid "Cancelled"
 msgstr "Imeghairiwa"
 
 msgid "Expired"
-msgstr "Imeisha muda"
+msgstr "Muda umekwisha"
 
 msgid "In dispute"
 msgstr "Kwenye mzozo"
@@ -789,3 +789,183 @@ msgstr "简体中文 (Kichina Rahisi)"
 
 msgid "繁體中文 / 粵語 (Traditional Chinese / Cantonese)"
 msgstr "繁體中文 / 粵語 (Kichina cha Jadi)"
+
+msgid ""
+"Are you sure you want to delete the %(object_name)s \"%(escaped_object)s\"? "
+"All of the following related items will be deleted:"
+msgstr ""
+"Una uhakika unataka kufuta %(object_name)s \"%(escaped_object)s\"? Vipengee "
+"vyote vifuatavyo vinavyohusiana vitafutwa:"
+
+msgid ""
+"Deleting the %(object_name)s '%(escaped_object)s' would result in deleting "
+"related objects, but your account doesn't have permission to delete the "
+"following types of objects:"
+msgstr ""
+"Kufuta %(object_name)s '%(escaped_object)s' kutasababisha kufutwa kwa "
+"vipengee husika, lakini akaunti yako haina ruhusa ya kufuta aina zifuatazo:"
+
+msgid ""
+"Deleting the %(object_name)s '%(escaped_object)s' would require deleting the"
+" following protected related objects:"
+msgstr ""
+"Kufuta %(object_name)s '%(escaped_object)s' kunahitaji kufuta vipengee "
+"vifuatavyo vilivyolindwa:"
+
+msgid ""
+"Are you sure you want to delete the selected %(objects_name)s? All of the "
+"following objects and their related items will be deleted:"
+msgstr ""
+"Una uhakika unataka kufuta %(objects_name)s vilivyochaguliwa? Vipengee vyote"
+" vifuatavyo na vinavyohusiana vitafutwa:"
+
+msgid ""
+"Deleting the selected %(objects_name)s would result in deleting related "
+"objects, but your account doesn't have permission to delete the following "
+"types of objects:"
+msgstr ""
+"Kufuta %(objects_name)s vilivyochaguliwa kutasababisha kufutwa kwa vipengee "
+"husika, lakini akaunti yako haina ruhusa ya kufuta aina zifuatazo:"
+
+msgid ""
+"Deleting the selected %(objects_name)s would require deleting the following "
+"protected related objects:"
+msgstr ""
+"Kufuta %(objects_name)s vilivyochaguliwa kunahitaji kufuta vipengee "
+"vifuatavyo vilivyolindwa:"
+
+msgid "BUY"
+msgstr "NUNUA"
+
+msgid "SELL"
+msgstr "UZA"
+
+msgid "for"
+msgstr "kwa"
+
+msgid "Taproot Escrow"
+msgstr "Escrow ya Taproot"
+
+msgid "Expired not taken"
+msgstr "Muda umekwisha bila kuchukuliwa"
+
+msgid "Maker bond not locked"
+msgstr "Dhamana ya muundaji haijafungwa"
+
+msgid "Escrow not locked"
+msgstr "Escrow haijafungwa"
+
+msgid "Invoice not submitted"
+msgstr "Ankara haijawasilishwa"
+
+msgid "Neither escrow locked or invoice submitted"
+msgstr "Wala escrow wala ankara haijawasilishwa"
+
+msgid "Regular invoice"
+msgstr "Ankara ya kawaida"
+
+msgid "hold invoice"
+msgstr "Ankara ya Hold"
+
+msgid "Keysend"
+msgstr "Keysend"
+
+msgid "Maker bond"
+msgstr "Dhamana ya muundaji"
+
+msgid "Taker bond"
+msgstr "Dhamana ya mchukuzi"
+
+msgid "Trade escrow"
+msgstr "Escrow ya biashara"
+
+msgid "Payment to buyer"
+msgstr "Malipo kwa mnunuzi"
+
+msgid "Withdraw rewards"
+msgstr "Toa zawadi"
+
+msgid "Devfund donation"
+msgstr "Mchango wa Devfund"
+
+msgid "Community donation"
+msgstr "Mchango wa jamii"
+
+msgid "Generated"
+msgstr "Imetengenezwa"
+
+msgid "Locked"
+msgstr "Imefungwa"
+
+msgid "Settled"
+msgstr "Imekamilika"
+
+msgid "Returned"
+msgstr "Imerudishwa"
+
+msgid "Valid"
+msgstr "Halali"
+
+msgid "In flight"
+msgstr "Njiani"
+
+msgid "Succeeded"
+msgstr "Imefanikiwa"
+
+msgid "Routing failed"
+msgstr "Upitishaji umeshindwa"
+
+msgid "In mempool"
+msgstr "Katika mempool"
+
+msgid "Confirmed"
+msgstr "Imethibitishwa"
+
+msgid "Queued"
+msgstr "Kwenye foleni"
+
+msgid "Payment isn't failed (yet)"
+msgstr "Malipo hayajashindikana (bado)"
+
+msgid "There are more routes to try, but the payment timeout was exceeded."
+msgstr "Kuna njia zaidi za kujaribu, lakini muda wa malipo umekwisha."
+
+msgid ""
+"All possible routes were tried and failed permanently. Or there were no "
+"routes to the destination at all."
+msgstr "Njia zote zimejaribiwa na kushindwa kabisa."
+
+msgid "A non-recoverable error has occurred."
+msgstr "Hitilafu isiyoweza kurekebishwa imetokea."
+
+msgid ""
+"Payment details are incorrect (unknown hash, invalid amount or invalid final"
+" CLTV delta)."
+msgstr "Maelezo ya malipo si sahihi (hash, kiasi au CLTV)."
+
+msgid "Insufficient unlocked balance in RoboSats' node."
+msgstr "Salio lisilotosha kwenye nodi ya RoboSats."
+
+msgid "Notification"
+msgstr "Arifa"
+
+msgid "Notifications"
+msgstr "Arifa"
+
+msgid "Take Order"
+msgstr "Agizo lililochukuliwa"
+
+msgid "Take Orders"
+msgstr "Maagizo yaliyochukuliwa"
+
+msgid "Pay Buyer (DKIM)"
+msgstr "Lipa Mnunuzi (DKIM)"
+
+msgid "Wins"
+msgstr "Anashinda"
+
+msgid "Return"
+msgstr "Rudisha"
+
+msgid "Manual Review"
+msgstr "Ukaguzi wa mikono"

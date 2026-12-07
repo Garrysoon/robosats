@@ -790,3 +790,189 @@ msgstr "简体中文 (Chino simplificado)"
 
 msgid "繁體中文 / 粵語 (Traditional Chinese / Cantonese)"
 msgstr "繁體中文 / 粵語 (Chino tradicional)"
+
+msgid ""
+"Are you sure you want to delete the %(object_name)s \"%(escaped_object)s\"? "
+"All of the following related items will be deleted:"
+msgstr ""
+"¿Está seguro de que desea eliminar %(object_name)s \"%(escaped_object)s\"? "
+"Se eliminarán todos los siguientes elementos relacionados:"
+
+msgid ""
+"Deleting the %(object_name)s '%(escaped_object)s' would result in deleting "
+"related objects, but your account doesn't have permission to delete the "
+"following types of objects:"
+msgstr ""
+"Eliminar %(object_name)s '%(escaped_object)s' implicaría eliminar objetos "
+"relacionados, pero su cuenta no tiene permiso para eliminar los siguientes "
+"tipos de objetos:"
+
+msgid ""
+"Deleting the %(object_name)s '%(escaped_object)s' would require deleting the"
+" following protected related objects:"
+msgstr ""
+"Eliminar %(object_name)s '%(escaped_object)s' requeriría eliminar los "
+"siguientes objetos relacionados protegidos:"
+
+msgid ""
+"Are you sure you want to delete the selected %(objects_name)s? All of the "
+"following objects and their related items will be deleted:"
+msgstr ""
+"¿Está seguro de que desea eliminar los elementos seleccionados "
+"(%(objects_name)s)? Se eliminarán todos los siguientes objetos y sus "
+"elementos relacionados:"
+
+msgid ""
+"Deleting the selected %(objects_name)s would result in deleting related "
+"objects, but your account doesn't have permission to delete the following "
+"types of objects:"
+msgstr ""
+"Eliminar los elementos seleccionados (%(objects_name)s) implicaría eliminar "
+"objetos relacionados, pero su cuenta no tiene permiso para eliminar los "
+"siguientes tipos de objetos:"
+
+msgid ""
+"Deleting the selected %(objects_name)s would require deleting the following "
+"protected related objects:"
+msgstr ""
+"Eliminar los elementos seleccionados (%(objects_name)s) requeriría eliminar "
+"los siguientes objetos relacionados protegidos:"
+
+msgid "BUY"
+msgstr "COMPRA"
+
+msgid "SELL"
+msgstr "VENTA"
+
+msgid "for"
+msgstr "por"
+
+msgid "Taproot Escrow"
+msgstr "Custodia Taproot"
+
+msgid "Expired not taken"
+msgstr "Expirado sin tomar"
+
+msgid "Maker bond not locked"
+msgstr "Fianza del creador no bloqueada"
+
+msgid "Escrow not locked"
+msgstr "Custodia no bloqueada"
+
+msgid "Invoice not submitted"
+msgstr "Factura no enviada"
+
+msgid "Neither escrow locked or invoice submitted"
+msgstr "Ni custodia bloqueada ni factura enviada"
+
+msgid "Regular invoice"
+msgstr "Factura normal"
+
+msgid "hold invoice"
+msgstr "Factura Hold"
+
+msgid "Keysend"
+msgstr "Keysend"
+
+msgid "Maker bond"
+msgstr "Fianza del creador"
+
+msgid "Taker bond"
+msgstr "Fianza del tomador"
+
+msgid "Trade escrow"
+msgstr "Custodia comercial"
+
+msgid "Payment to buyer"
+msgstr "Pago al comprador"
+
+msgid "Withdraw rewards"
+msgstr "Retiro de recompensas"
+
+msgid "Devfund donation"
+msgstr "Donación a Devfund"
+
+msgid "Community donation"
+msgstr "Donación a la comunidad"
+
+msgid "Generated"
+msgstr "Generado"
+
+msgid "Locked"
+msgstr "Bloqueado"
+
+msgid "Settled"
+msgstr "Liquidado"
+
+msgid "Returned"
+msgstr "Devuelto"
+
+msgid "Valid"
+msgstr "Válido"
+
+msgid "In flight"
+msgstr "En tránsito"
+
+msgid "Succeeded"
+msgstr "Exitoso"
+
+msgid "Routing failed"
+msgstr "Fallo de enrutamiento"
+
+msgid "In mempool"
+msgstr "En mempool"
+
+msgid "Confirmed"
+msgstr "Confirmado"
+
+msgid "Queued"
+msgstr "En cola"
+
+msgid "Payment isn't failed (yet)"
+msgstr "El pago aún no ha fallado"
+
+msgid "There are more routes to try, but the payment timeout was exceeded."
+msgstr ""
+"Hay más rutas disponibles, pero se agotó el tiempo de espera del pago."
+
+msgid ""
+"All possible routes were tried and failed permanently. Or there were no "
+"routes to the destination at all."
+msgstr "Se probaron todas las rutas posibles y fallaron permanentemente."
+
+msgid "A non-recoverable error has occurred."
+msgstr "Se ha producido un error irrecuperable."
+
+msgid ""
+"Payment details are incorrect (unknown hash, invalid amount or invalid final"
+" CLTV delta)."
+msgstr ""
+"Los detalles del pago son incorrectos (hash desconocido, monto o CLTV "
+"inválido)."
+
+msgid "Insufficient unlocked balance in RoboSats' node."
+msgstr "Saldo desbloqueado insuficiente en el nodo de RoboSats."
+
+msgid "Notification"
+msgstr "Notificación"
+
+msgid "Notifications"
+msgstr "Notificaciones"
+
+msgid "Take Order"
+msgstr "Orden tomada"
+
+msgid "Take Orders"
+msgstr "Órdenes tomadas"
+
+msgid "Pay Buyer (DKIM)"
+msgstr "Pagar al comprador (DKIM)"
+
+msgid "Wins"
+msgstr "Gana"
+
+msgid "Return"
+msgstr "Devolución"
+
+msgid "Manual Review"
+msgstr "Revisión manual"

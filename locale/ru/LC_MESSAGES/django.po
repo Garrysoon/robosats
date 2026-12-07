@@ -322,7 +322,7 @@ msgid "Is disputed"
 msgstr "В споре"
 
 msgid "Order"
-msgstr "Сделка"
+msgstr "Ордер"
 
 msgid "Orders"
 msgstr "Сделки"
@@ -790,3 +790,187 @@ msgstr "简体中文 (Упр. китайский)"
 
 msgid "繁體中文 / 粵語 (Traditional Chinese / Cantonese)"
 msgstr "繁體中文 / 粵語 (Трад. китайский)"
+
+msgid ""
+"Are you sure you want to delete the %(object_name)s \"%(escaped_object)s\"? "
+"All of the following related items will be deleted:"
+msgstr ""
+"Вы уверены, что хотите удалить %(object_name)s «%(escaped_object)s»? Все "
+"следующие связанные объекты также будут удалены:"
+
+msgid ""
+"Deleting the %(object_name)s '%(escaped_object)s' would result in deleting "
+"related objects, but your account doesn't have permission to delete the "
+"following types of objects:"
+msgstr ""
+"Удаление %(object_name)s «%(escaped_object)s» приведет к удалению связанных "
+"объектов, но у вашей учетной записи нет прав на удаление следующих типов "
+"объектов:"
+
+msgid ""
+"Deleting the %(object_name)s '%(escaped_object)s' would require deleting the"
+" following protected related objects:"
+msgstr ""
+"Удаление %(object_name)s «%(escaped_object)s» требует удаления следующих "
+"защищенных связанных объектов:"
+
+msgid ""
+"Are you sure you want to delete the selected %(objects_name)s? All of the "
+"following objects and their related items will be deleted:"
+msgstr ""
+"Вы уверены, что хотите удалить выбранные %(objects_name)s? Все следующие "
+"объекты и связанные с ними элементы будут удалены:"
+
+msgid ""
+"Deleting the selected %(objects_name)s would result in deleting related "
+"objects, but your account doesn't have permission to delete the following "
+"types of objects:"
+msgstr ""
+"Удаление выбранных %(objects_name)s приведет к удалению связанных объектов, "
+"но у вашей учетной записи нет прав на удаление следующих типов объектов:"
+
+msgid ""
+"Deleting the selected %(objects_name)s would require deleting the following "
+"protected related objects:"
+msgstr ""
+"Удаление выбранных %(objects_name)s требует удаления следующих защищенных "
+"связанных объектов:"
+
+msgid "BUY"
+msgstr "ПОКУПКА"
+
+msgid "SELL"
+msgstr "ПРОДАЖА"
+
+msgid "for"
+msgstr "на"
+
+msgid "Taproot Escrow"
+msgstr "Taproot-эскроу"
+
+msgid "Expired not taken"
+msgstr "Истек (никем не взят)"
+
+msgid "Maker bond not locked"
+msgstr "Залог мейкера не заблокирован"
+
+msgid "Escrow not locked"
+msgstr "Торговый эскроу не заблокирован"
+
+msgid "Invoice not submitted"
+msgstr "Инвойс не предоставлен"
+
+msgid "Neither escrow locked or invoice submitted"
+msgstr "Ни эскроу, ни инвойс не предоставлены"
+
+msgid "Regular invoice"
+msgstr "Обычный инвойс"
+
+msgid "hold invoice"
+msgstr "Hold-инвойс"
+
+msgid "Keysend"
+msgstr "Keysend"
+
+msgid "Maker bond"
+msgstr "Залог мейкера"
+
+msgid "Taker bond"
+msgstr "Залог тейкера"
+
+msgid "Trade escrow"
+msgstr "Торговый эскроу"
+
+msgid "Payment to buyer"
+msgstr "Выплата покупателю"
+
+msgid "Withdraw rewards"
+msgstr "Вывод наград"
+
+msgid "Devfund donation"
+msgstr "Пожертвование Devfund"
+
+msgid "Community donation"
+msgstr "Пожертвование сообществу"
+
+msgid "Generated"
+msgstr "Сгенерирован"
+
+msgid "Locked"
+msgstr "Заблокирован"
+
+msgid "Settled"
+msgstr "Исполнен"
+
+msgid "Returned"
+msgstr "Возвращен"
+
+msgid "Valid"
+msgstr "Валиден"
+
+msgid "In flight"
+msgstr "В пути"
+
+msgid "Succeeded"
+msgstr "Успешно"
+
+msgid "Routing failed"
+msgstr "Ошибка маршрутизации"
+
+msgid "In mempool"
+msgstr "В мемпуле"
+
+msgid "Confirmed"
+msgstr "Подтвержден"
+
+msgid "Queued"
+msgstr "В очереди"
+
+msgid "Payment isn't failed (yet)"
+msgstr "Платеж не завершен с ошибкой (пока)"
+
+msgid "There are more routes to try, but the payment timeout was exceeded."
+msgstr "Есть еще маршруты, но время ожидания платежа истекло."
+
+msgid ""
+"All possible routes were tried and failed permanently. Or there were no "
+"routes to the destination at all."
+msgstr ""
+"Все возможные маршруты перебраны и завершились ошибкой (или маршрут не "
+"найден)."
+
+msgid "A non-recoverable error has occurred."
+msgstr "Произошла невосстановимая ошибка."
+
+msgid ""
+"Payment details are incorrect (unknown hash, invalid amount or invalid final"
+" CLTV delta)."
+msgstr ""
+"Некорректные детали платежа (неизвестный хэш, неверная сумма или CLTV)."
+
+msgid "Insufficient unlocked balance in RoboSats' node."
+msgstr "Недостаточно разблокированного баланса в ноде RoboSats."
+
+msgid "Notification"
+msgstr "Уведомление"
+
+msgid "Notifications"
+msgstr "Уведомления"
+
+msgid "Take Order"
+msgstr "Взятие ордера"
+
+msgid "Take Orders"
+msgstr "Взятия ордеров"
+
+msgid "Pay Buyer (DKIM)"
+msgstr "Выплата покупателю (DKIM)"
+
+msgid "Wins"
+msgstr "Победа"
+
+msgid "Return"
+msgstr "Возврат"
+
+msgid "Manual Review"
+msgstr "Ручное рассмотрение"

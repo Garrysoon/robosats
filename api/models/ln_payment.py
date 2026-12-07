@@ -52,47 +52,47 @@ class EncryptedPreimageField(models.CharField):
 
 class LNPayment(models.Model):
     class Types(models.IntegerChoices):
-        NORM = 0, "Regular invoice"
-        HOLD = 1, "hold invoice"
-        KEYS = 2, "Keysend"
+        NORM = 0, _("Regular invoice")
+        HOLD = 1, _("hold invoice")
+        KEYS = 2, _("Keysend")
 
     class Concepts(models.IntegerChoices):
-        MAKEBOND = 0, "Maker bond"
-        TAKEBOND = 1, "Taker bond"
-        TRESCROW = 2, "Trade escrow"
-        PAYBUYER = 3, "Payment to buyer"
-        WITHREWA = 4, "Withdraw rewards"
-        DEVDONAT = 5, "Devfund donation"
-        COMDONAT = 6, "Community donation"
+        MAKEBOND = 0, _("Maker bond")
+        TAKEBOND = 1, _("Taker bond")
+        TRESCROW = 2, _("Trade escrow")
+        PAYBUYER = 3, _("Payment to buyer")
+        WITHREWA = 4, _("Withdraw rewards")
+        DEVDONAT = 5, _("Devfund donation")
+        COMDONAT = 6, _("Community donation")
 
     class Status(models.IntegerChoices):
-        INVGEN = 0, "Generated"
-        LOCKED = 1, "Locked"
-        SETLED = 2, "Settled"
-        RETNED = 3, "Returned"
-        CANCEL = 4, "Cancelled"
-        EXPIRE = 5, "Expired"
-        VALIDI = 6, "Valid"
-        FLIGHT = 7, "In flight"
-        SUCCED = 8, "Succeeded"
-        FAILRO = 9, "Routing failed"
+        INVGEN = 0, _("Generated")
+        LOCKED = 1, _("Locked")
+        SETLED = 2, _("Settled")
+        RETNED = 3, _("Returned")
+        CANCEL = 4, _("Cancelled")
+        EXPIRE = 5, _("Expired")
+        VALIDI = 6, _("Valid")
+        FLIGHT = 7, _("In flight")
+        SUCCED = 8, _("Succeeded")
+        FAILRO = 9, _("Routing failed")
 
     class FailureReason(models.IntegerChoices):
-        NOTYETF = 0, "Payment isn't failed (yet)"
+        NOTYETF = 0, _("Payment isn't failed (yet)")
         TIMEOUT = (
             1,
-            "There are more routes to try, but the payment timeout was exceeded.",
+            _("There are more routes to try, but the payment timeout was exceeded."),
         )
         NOROUTE = (
             2,
-            "All possible routes were tried and failed permanently. Or there were no routes to the destination at all.",
+            _("All possible routes were tried and failed permanently. Or there were no routes to the destination at all."),
         )
-        NONRECO = 3, "A non-recoverable error has occurred."
+        NONRECO = 3, _("A non-recoverable error has occurred.")
         INCORRE = (
             4,
-            "Payment details are incorrect (unknown hash, invalid amount or invalid final CLTV delta).",
+            _("Payment details are incorrect (unknown hash, invalid amount or invalid final CLTV delta)."),
         )
-        NOBALAN = 5, "Insufficient unlocked balance in RoboSats' node."
+        NOBALAN = 5, _("Insufficient unlocked balance in RoboSats' node.")
 
     # payment use details
     type = models.PositiveSmallIntegerField(

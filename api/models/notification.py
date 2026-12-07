@@ -5,6 +5,7 @@ from decouple import config
 from api.models import Order, Robot
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 if config("TESTING", cast=bool, default=False):
     import random
@@ -30,6 +31,10 @@ class Notification(models.Model):
     # notification details
     title = models.CharField(max_length=240, null=False, default=None)
     description = models.CharField(max_length=240, default=None, blank=True)
+
+    class Meta:
+        verbose_name = _("Notification")
+        verbose_name_plural = _("Notifications")
 
     def __str__(self):
         return f"{self.title} {self.description}"

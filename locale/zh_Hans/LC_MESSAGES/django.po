@@ -322,7 +322,7 @@ msgid "Is disputed"
 msgstr "处于争议"
 
 msgid "Order"
-msgstr "交易订单"
+msgstr "订单"
 
 msgid "Orders"
 msgstr "订单列表"
@@ -505,7 +505,7 @@ msgid "Cancelled"
 msgstr "已取消"
 
 msgid "Expired"
-msgstr "已超时过期"
+msgstr "已过期"
 
 msgid "In dispute"
 msgstr "争议审查中"
@@ -788,3 +788,171 @@ msgstr "简体中文 (Simplified Chinese)"
 
 msgid "繁體中文 / 粵語 (Traditional Chinese / Cantonese)"
 msgstr "繁體中文 / 粵語 (繁体中文 / 粤语)"
+
+msgid ""
+"Are you sure you want to delete the %(object_name)s \"%(escaped_object)s\"? "
+"All of the following related items will be deleted:"
+msgstr "确定要删除 %(object_name)s“%(escaped_object)s”吗？以下所有相关项目也将一并删除："
+
+msgid ""
+"Deleting the %(object_name)s '%(escaped_object)s' would result in deleting "
+"related objects, but your account doesn't have permission to delete the "
+"following types of objects:"
+msgstr "删除 %(object_name)s“%(escaped_object)s”将会一并删除相关项目，但您的账号没有权限删除以下类型的对象："
+
+msgid ""
+"Deleting the %(object_name)s '%(escaped_object)s' would require deleting the"
+" following protected related objects:"
+msgstr "删除 %(object_name)s“%(escaped_object)s”需要先删除以下受保护的相关对象："
+
+msgid ""
+"Are you sure you want to delete the selected %(objects_name)s? All of the "
+"following objects and their related items will be deleted:"
+msgstr "确定要删除所选的 %(objects_name)s 吗？以下所有对象及其相关项目都将被删除："
+
+msgid ""
+"Deleting the selected %(objects_name)s would result in deleting related "
+"objects, but your account doesn't have permission to delete the following "
+"types of objects:"
+msgstr "删除所选的 %(objects_name)s 将会一并删除相关项目，但您的账号没有权限删除以下类型的对象："
+
+msgid ""
+"Deleting the selected %(objects_name)s would require deleting the following "
+"protected related objects:"
+msgstr "删除所选的 %(objects_name)s 需要先删除以下受保护的相关对象："
+
+msgid "BUY"
+msgstr "买入"
+
+msgid "SELL"
+msgstr "卖出"
+
+msgid "for"
+msgstr "金额"
+
+msgid "Taproot Escrow"
+msgstr "Taproot 托管"
+
+msgid "Expired not taken"
+msgstr "过期未被接单"
+
+msgid "Maker bond not locked"
+msgstr "挂单方保证金未锁定"
+
+msgid "Escrow not locked"
+msgstr "交易托管未锁定"
+
+msgid "Invoice not submitted"
+msgstr "未提交发票"
+
+msgid "Neither escrow locked or invoice submitted"
+msgstr "托管与发票均未提交"
+
+msgid "Regular invoice"
+msgstr "普通发票"
+
+msgid "hold invoice"
+msgstr "Hold 发票"
+
+msgid "Keysend"
+msgstr "Keysend"
+
+msgid "Maker bond"
+msgstr "挂单方保证金"
+
+msgid "Taker bond"
+msgstr "吃单方保证金"
+
+msgid "Trade escrow"
+msgstr "交易托管"
+
+msgid "Payment to buyer"
+msgstr "支付给买方"
+
+msgid "Withdraw rewards"
+msgstr "提取奖励"
+
+msgid "Devfund donation"
+msgstr "开发基金捐赠"
+
+msgid "Community donation"
+msgstr "社区捐赠"
+
+msgid "Generated"
+msgstr "已生成"
+
+msgid "Locked"
+msgstr "已锁定"
+
+msgid "Settled"
+msgstr "已结算"
+
+msgid "Returned"
+msgstr "已退还"
+
+msgid "Valid"
+msgstr "有效"
+
+msgid "In flight"
+msgstr "传输中"
+
+msgid "Succeeded"
+msgstr "成功"
+
+msgid "Routing failed"
+msgstr "路由失败"
+
+msgid "In mempool"
+msgstr "内存池确认中"
+
+msgid "Confirmed"
+msgstr "已确认"
+
+msgid "Queued"
+msgstr "排队中"
+
+msgid "Payment isn't failed (yet)"
+msgstr "支付尚未失败"
+
+msgid "There are more routes to try, but the payment timeout was exceeded."
+msgstr "仍有其他路由可尝试，但支付已超时。"
+
+msgid ""
+"All possible routes were tried and failed permanently. Or there were no "
+"routes to the destination at all."
+msgstr "已尝试所有可能路由但均失败，或找不到到达目标的路径。"
+
+msgid "A non-recoverable error has occurred."
+msgstr "发生无法恢复的错误。"
+
+msgid ""
+"Payment details are incorrect (unknown hash, invalid amount or invalid final"
+" CLTV delta)."
+msgstr "支付明细不正确（未知哈希、金额错误或 CLTV 无效）。"
+
+msgid "Insufficient unlocked balance in RoboSats' node."
+msgstr "RoboSats 节点可用余额不足。"
+
+msgid "Notification"
+msgstr "通知"
+
+msgid "Notifications"
+msgstr "通知记录"
+
+msgid "Take Order"
+msgstr "接单记录"
+
+msgid "Take Orders"
+msgstr "接单记录"
+
+msgid "Pay Buyer (DKIM)"
+msgstr "放款给买方 (DKIM)"
+
+msgid "Wins"
+msgstr "胜诉"
+
+msgid "Return"
+msgstr "退还资金"
+
+msgid "Manual Review"
+msgstr "人工审核"
